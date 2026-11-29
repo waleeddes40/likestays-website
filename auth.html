@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" id="html-root" data-theme="light">
-<head><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="robots" content="noindex, nofollow">
+<head><meta name="color-scheme" content="light"><meta name="theme-color" content="#E6EEEC"><style id="ls-noflash">html,body{background:#E6EEEC;color-scheme:light}</style><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="robots" content="noindex, nofollow">
     <meta charset="UTF-8">
     <meta name="theme-color" content="#E6EEEC">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -276,6 +276,14 @@ html #lang-modal-list-container .ls-l-tick{color:#2E6F65!important}
 @keyframes lsPop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
 html[data-theme=light] .neu-logo-card svg,html[data-theme=light] .neu-logo-card span,html[data-theme=light] .font-cinzel-logo,html[data-theme=light] .portal-name{color:#2E6F65!important}
 html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px solid #C5D2CF!important}
+
+/* auth header + logo */
+.ls-auth-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#0B0F0E;font:800 20px Inter,sans-serif;letter-spacing:-.025em}
+.ls-auth-brand svg{filter:drop-shadow(0 2px 6px rgba(46,111,101,.22))}
+.ls-explore-pill{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;background:#2E6F65;color:#fff!important;font:700 13px Inter,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(46,111,101,.28)}
+.ls-explore-pill:active{transform:scale(.97)}
+.ls-auth-hero{display:flex;justify-content:center;margin-bottom:6px}
+.ls-auth-hero svg{border-radius:50%;box-shadow:0 0 0 8px rgba(46,111,101,.10),0 0 0 16px rgba(46,111,101,.05),0 10px 24px rgba(46,111,101,.20)}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 </head>
@@ -289,20 +297,9 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
 
     <!-- HEADER -->
     <header class="w-full max-w-md mx-auto flex justify-between items-center py-2">
-        <a href="index.html" class="flex items-center space-x-2 cursor-pointer group">
-            <div class="px-3 py-1.5 rounded-xl bg-white border border-gray-200 flex items-center space-x-2 shadow-xs transition-transform active:scale-95">
-                <svg class="w-4 h-4 text-luxuryGreen" fill="none" stroke="currentColor" stroke-width="3.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 22V10a8 8 0 1116 0v12"/></svg>
-                <span class="font-cinzel-logo text-luxuryGreen text-xs font-black tracking-wider uppercase">Like Stays</span>
-            </div>
-        </a>
+        <a href="index.html" class="ls-auth-brand"><svg width="30" height="30" viewBox="0 0 512 512" style="flex:none;" aria-hidden="true"><circle cx="256" cy="256" r="246" fill="#DCE8E5" stroke="#AFC6C1" stroke-width="12"/><path d="M176 360V250A80 80 0 0 1 336 250V360" fill="none" stroke="#0B0F0E" stroke-width="30" stroke-linecap="round"/></svg><span>LikeStays</span></a>
 
-        <div class="flex items-center gap-3">
-            <div class="ls-hdr-tools">
-                <button type="button" class="ls-cur-btn" aria-label="Currency" onclick="LikeStaysEngine.openCurrencyModal()"><span class="ls-cur-code">USD</span></button>
-                <button type="button" class="ls-lang-btn" aria-label="Language" onclick="window.LanguageEngine&&LanguageEngine.openModal()"><span class="ls-lang-ico"></span></button>
-            </div>
-            <a href="index.html" class="text-xs font-extrabold text-luxuryGreen hover:underline">Explore Stays ➔</a>
-        </div>
+        <a href="index.html" class="ls-explore-pill">Explore Stays <span aria-hidden="true">➔</span></a>
     </header>
 
     <!-- CENTER LUXURY CARD (ONLY GOOGLE SIGN IN) -->
@@ -310,9 +307,7 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
         <div class="neu-flat rounded-[36px] p-6 sm:p-8 border border-gray-200 text-center space-y-6">
             
             <div class="space-y-1.5">
-                <div class="w-14 h-14 rounded-2xl bg-softMint border border-gray-200 flex items-center justify-center text-2xl mx-auto shadow-inner">
-                    🏠
-                </div>
+                <div class="ls-auth-hero"><svg width="72" height="72" viewBox="0 0 512 512" style="flex:none;" aria-hidden="true"><circle cx="256" cy="256" r="246" fill="#DCE8E5" stroke="#AFC6C1" stroke-width="12"/><path d="M176 360V250A80 80 0 0 1 336 250V360" fill="none" stroke="#0B0F0E" stroke-width="30" stroke-linecap="round"/></svg></div>
                 <span class="text-[8.5px] uppercase tracking-widest text-goldWarm font-black block">Partner Host Portal</span>
                 <h1 class="text-xl sm:text-2xl font-black text-luxuryGreen">Welcome Partner Host</h1>
                 <p class="text-xs text-gray-400 font-bold leading-relaxed max-w-xs mx-auto">
