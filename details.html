@@ -2123,7 +2123,7 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
         }
 
         function sharePropertyDetails() { 
-            const _u = (/^(www\.)?likestays\.co$/.test(location.hostname) && activeProperty && activeProperty.id) ? location.origin + '/stay/p/' + encodeURIComponent(activeProperty.id) : window.location.href;
+            const _u = (/^(www\.)?likestays\.co$/.test(location.hostname) && activeProperty && activeProperty.id) ? 'https://likestays.co/s/' + encodeURIComponent(activeProperty.id) : window.location.href;
             navigator.clipboard.writeText(_u); 
             showLuxuryToast("Link copied to clipboard!", "🔗"); 
         }

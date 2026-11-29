@@ -1665,7 +1665,7 @@ function buildSearchPromptSlide() {
         }
         function shareProperty(id, name) {
             // اصل ڈومین پر: صرف اسی پراپرٹی کا SEO صفحہ شیئر ہو (Worker درست slug پر خود بھیج دیتا ہے)
-            const url = /^(www\.)?likestays\.co$/.test(location.hostname) ? location.origin + '/stay/p/' + encodeURIComponent(id) : location.origin + '/details.html?id=' + encodeURIComponent(id);
+            const url = /^(www\.)?likestays\.co$/.test(location.hostname) ? 'https://likestays.co/s/' + encodeURIComponent(id) : location.origin + '/details.html?id=' + encodeURIComponent(id);
             if (navigator.share) { navigator.share({ title: name, url }).catch(() => {}); }
             else { window.open('https://wa.me/?text=' + encodeURIComponent(name + ' ' + url), '_blank'); }
         }
