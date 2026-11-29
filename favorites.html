@@ -840,7 +840,7 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
             const barInner = offerBarHTML(prop);
             return `
             <section class="feed-slide" data-id="${id}" onclick="if(!event.target.closest('button'))goToStay('${id}')">
-                <div class="cd-img">
+                <div class="cd-img" style="aspect-ratio:${prop.coverRatio === 'l' ? '4/3' : '3/4'}">
                     <div class="cd-track" onscroll="moreCardScroll('${id}', event)">${imgs}</div>
                     <div class="price-stack">${priceStackHTML(prop)}</div>
                     <button type="button" class="cd-fav${isFav ? ' on' : ''}" data-fav="${id}" onclick="toggleMoreFav(event,'${id}')" aria-label="Favourite">${HEART_SVG}</button>

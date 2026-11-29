@@ -1280,6 +1280,7 @@ html[data-theme=dark] .portal-name{color:#F3F4F6}
             if (!container) return;
 
             let baseList = masterPropertiesList;
+            let brandMineIds = null;   // set on a host's link when the host turned ON "show other stays below mine"
 
             // 🌟 1. DYNAMIC SUBDOMAIN MATCHING (e.g. cozy.likestays.co)
             if (activeSubdomainSlug) {
@@ -1297,6 +1298,11 @@ html[data-theme=dark] .portal-name{color:#F3F4F6}
 
                 // 🔒 PORTAL MODE: visitors on a host's link only ever see THAT host's stays (search & filters run inside this list)
                 baseList = matchedHotelStays;
+                // host switch (host dashboard → Brand Link): ON = the host's stays first, every other stay continues underneath
+                if (matchedHotelStays.length && matchedHotelStays.some(p => p.hostBrandShowOthers === true)) {
+                    brandMineIds = new Set(matchedHotelStays.map(p => String(p.id)));
+                    baseList = masterPropertiesList;
+                }
                 {
                     const featuredStay = matchedHotelStays[0];
                     activeHotelName = featuredStay ? (featuredStay.hostName || featuredStay.host?.name || featuredStay.name) : activeSubdomainSlug;
@@ -1316,6 +1322,12 @@ html[data-theme=dark] .portal-name{color:#F3F4F6}
             }
 
             let filteredStays = LikeStaysFilter.applyFilter(baseList, destInput);
+            if (brandMineIds) {
+                // keep the host's own stays on top, the rest follow (each group keeps its normal order)
+                const mine = filteredStays.filter(p => brandMineIds.has(String(p.id)));
+                const rest = filteredStays.filter(p => !brandMineIds.has(String(p.id)));
+                filteredStays = mine.concat(rest);
+            }
             document.getElementById('home-stays-count-badge').innerText = `${filteredStays.length} Stays`;
 
             if (filteredStays.length === 0) {
@@ -1479,7 +1491,7 @@ html[data-theme=dark] .portal-name{color:#F3F4F6}
             const barInner = offerBarHTML(prop);
             return `
             <section class="feed-slide" data-id="${id}" onclick="if(!event.target.closest('button'))navigateToDetailsPage('${id}')">
-                <div class="cd-img"${hasVideo ? ` onclick="event.stopPropagation();openReel('${id}')"` : ''}>
+                <div class="cd-img" style="aspect-ratio:${prop.coverRatio === 'l' ? '4/3' : '3/4'}"${hasVideo ? ` onclick="event.stopPropagation();openReel('${id}')"` : ''}>
                     <div id="carousel-track-${id}" class="cd-track" onscroll="handleCardCarouselScroll('${id}', event)">${imgs}</div>
                     <div class="price-stack">${priceStackHTML(prop, '')}</div>
                     ${(prop.category || prop.type) ? `<div class="cd-type">${escF(prop.category || prop.type)}</div>` : ''}

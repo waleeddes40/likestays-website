@@ -438,6 +438,18 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
                     <p class="text-[9px] text-gray-400 font-semibold">🔗 Preview: <span id="brand-link-live-preview" class="font-mono text-luxuryGreen font-black">yourname.likestays.co</span> <button type="button" onclick="copyBrandLink(true)" class="ml-1 px-2 py-0.5 rounded border border-gray-200 text-[9px] font-black cursor-pointer">Copy</button></p>
                     <p id="brand-link-status-msg" class="text-[9px] font-bold pt-0.5"></p>
 
+                    <!-- 🌐 ON / OFF — what a guest sees after YOUR stays end -->
+                    <div class="bg-softMint/70 border border-gray-200 rounded-2xl p-3 mt-1 flex items-start gap-3">
+                        <button type="button" id="brand-others-toggle" role="switch" aria-checked="false" onclick="toggleBrandShowOthers()" style="flex:none;width:46px;height:26px;border-radius:999px;border:0;background:#C5D2CF;position:relative;cursor:pointer;transition:background .15s">
+                            <span id="brand-others-knob" style="position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .15s"></span>
+                        </button>
+                        <div>
+                            <p class="text-[11px] font-black text-gray-800">Show other stays below mine: <span id="brand-others-state" class="text-gray-500">OFF</span></p>
+                            <p id="brand-others-help" class="text-[9.5px] text-gray-600 font-semibold leading-relaxed">OFF — guests who open your link see <b>only your properties</b>.</p>
+                            <p id="brand-others-msg" class="text-[9px] font-bold pt-0.5"></p>
+                        </div>
+                    </div>
+
                     <div class="bg-softMint/70 border border-gray-200 rounded-2xl p-3 mt-1">
                         <p class="text-[9.5px] text-gray-600 font-semibold leading-relaxed">
                             📌 <b>Note:</b> This is your subdomain link. When someone opens this link, only
@@ -564,9 +576,39 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
             preview.innerText = `${slug || 'yourname'}.likestays.co`;
         }
 
+        // ---- ON / OFF: after the host's own stays, also show other LikeStays properties underneath ----
+        let brandShowOthers = false;
+        function paintBrandOthers() {
+            const t = document.getElementById('brand-others-toggle'); if (!t) return;
+            t.style.background = brandShowOthers ? '#2E6F65' : '#C5D2CF';
+            t.setAttribute('aria-checked', brandShowOthers ? 'true' : 'false');
+            document.getElementById('brand-others-knob').style.left = brandShowOthers ? '23px' : '3px';
+            const st = document.getElementById('brand-others-state'); st.innerText = brandShowOthers ? 'ON' : 'OFF'; st.className = brandShowOthers ? 'text-luxuryGreen' : 'text-gray-500';
+            document.getElementById('brand-others-help').innerHTML = brandShowOthers
+                ? 'ON — guests see <b>your properties first</b>, and when yours end, <b>other LikeStays properties</b> continue below them.'
+                : 'OFF — guests who open your link see <b>only your properties</b>.';
+        }
+        function toggleBrandShowOthers() {
+            const hostUid = getActiveHostUid(); const msg = document.getElementById('brand-others-msg');
+            if (!hostUid) { msg.className = 'text-[9px] font-bold pt-0.5 text-red-600'; msg.innerText = '⚠️ Please sign in first.'; return; }
+            brandShowOthers = !brandShowOthers; paintBrandOthers();
+            msg.className = 'text-[9px] font-bold pt-0.5 text-gray-400'; msg.innerText = 'Saving…';
+            const db = firebase.database();
+            db.ref(`hostProfiles/${hostUid}/brandShowOthers`).set(brandShowOthers)
+              .then(() => db.ref('properties').orderByChild('hostUid').equalTo(hostUid).once('value'))
+              .then(snap => {
+                  const val = snap.val() || {}; const up = {};
+                  Object.keys(val).forEach(id => { up[`properties/${id}/hostBrandShowOthers`] = brandShowOthers; });
+                  return Object.keys(up).length ? db.ref().update(up) : null;
+              })
+              .then(() => { msg.className = 'text-[9px] font-bold pt-0.5 text-emerald-700'; msg.innerText = '✅ Saved.'; })
+              .catch(e => { brandShowOthers = !brandShowOthers; paintBrandOthers(); msg.className = 'text-[9px] font-bold pt-0.5 text-red-600'; msg.innerText = '❌ Could not save: ' + ((e && e.message) || 'try again'); });
+        }
+
         function loadHostBrandLink() {
             const hostUid = getActiveHostUid();
             if (!hostUid) return;
+            firebase.database().ref(`hostProfiles/${hostUid}/brandShowOthers`).once('value').then(s => { brandShowOthers = s.val() === true; paintBrandOthers(); }).catch(() => {});
 
             firebase.database().ref(`hostProfiles/${hostUid}/brandSlug`).once('value').then(snap => {
                 const slug = snap.val();
@@ -667,6 +709,7 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
                     const updates = {};
                     Object.keys(val).forEach(propId => {
                         updates[`properties/${propId}/hostBrandSlug`] = slug;
+                        updates[`properties/${propId}/hostBrandShowOthers`] = brandShowOthers === true;
                     });
                     return firebase.database().ref().update(updates);
                 });

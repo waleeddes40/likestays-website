@@ -216,6 +216,12 @@
     /* ===== photo / video crop editors ===== */
     .crop-frame{position:relative;width:min(100%,calc(60vh * .75));margin-left:auto;margin-right:auto;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:#e5e7eb;touch-action:none;cursor:grab;border:2px solid #2E6F65;user-select:none;-webkit-user-select:none}
     .crop-frame:active{cursor:grabbing}
+    .crop-frame[data-r="l"]{width:100%;aspect-ratio:4/3}
+    .ratio-pick{display:flex;gap:8px}
+    .ratio-pick button{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:9px 8px;border-radius:12px;border:1.5px solid #C5D2CF;background:#EEF3F2;color:#0B0F0E;font:700 12px Inter,sans-serif;cursor:pointer}
+    .ratio-pick button.on{background:#2E6F65;border-color:#2E6F65;color:#fff}
+    .ratio-pick i{display:inline-block;border:2px solid currentColor;border-radius:3px}
+    .ratio-pick .rp-t i{width:11px;height:15px}.ratio-pick .rp-w i{width:16px;height:11px}
     .crop-frame img,.crop-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
     .crop-frame .grid3{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to right,transparent 33.2%,rgba(255,255,255,.55) 33.3%,transparent 33.5%,transparent 66.5%,rgba(255,255,255,.55) 66.6%,transparent 66.8%),linear-gradient(to bottom,transparent 33.2%,rgba(255,255,255,.55) 33.3%,transparent 33.5%,transparent 66.5%,rgba(255,255,255,.55) 66.6%,transparent 66.8%)}
     .crop-hint{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);background:rgba(0,0,0,.55);color:#fff;font:600 10px Inter,sans-serif;padding:4px 10px;border-radius:999px;pointer-events:none;white-space:nowrap}
@@ -1159,7 +1165,11 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
                 <button type="button" onclick="closeCoverCropModal()" class="w-9 h-9 text-lg font-bold text-gray-900" aria-label="Close">✕</button>
             </div>
             <p class="text-[11px] text-gray-500 font-medium leading-relaxed">This frame is exactly how the photo appears on the homepage card and map. <b>Drag the photo</b> to choose the part guests see first. Guests still see the full photo on the details page.</p>
-            <div id="crop-frame" class="crop-frame">
+            <div class="ratio-pick" id="crop-ratio-pick">
+                <button type="button" class="rp-t" onclick="setCropRatio('p')"><i></i> Tall photo</button>
+                <button type="button" class="rp-w" onclick="setCropRatio('l')"><i></i> Wide photo</button>
+            </div>
+            <div id="crop-frame" class="crop-frame" data-r="p">
                 <img id="cover-crop-preview-img" src="" alt="">
                 <div class="grid3"></div>
                 <span class="crop-hint">✋ Drag to move</span>
@@ -1191,7 +1201,11 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
                 </div>
                 <button type="button" onclick="closeVideoCoverModal()" class="w-9 h-9 text-lg font-bold text-gray-900" aria-label="Close">✕</button>
             </div>
-            <div id="vcover-frame" class="crop-frame">
+            <div class="ratio-pick" id="vcover-ratio-pick">
+                <button type="button" class="rp-t" onclick="setVideoRatio('p')"><i></i> Tall video</button>
+                <button type="button" class="rp-w" onclick="setVideoRatio('l')"><i></i> Wide video</button>
+            </div>
+            <div id="vcover-frame" class="crop-frame" data-r="p">
                 <video id="vcover-video" muted playsinline preload="auto"></video>
                 <div class="grid3"></div>
                 <span class="crop-hint">✋ Drag to move</span>
@@ -2005,7 +2019,8 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
             let rawPhotos = (p.photos || (p.image ? [p.image] : [])).filter(u => u && String(u).indexOf(__PH) === -1);
             if (p.videoUrl) rawPhotos = []; // video listing: the stored picture is only a placeholder, not a real photo
             const savedPos = Array.isArray(p.photoPositions) ? p.photoPositions : [];
-            compressedPhotoUrls = rawPhotos.map((url, i) => ({ src: url, kb: 45, pos: savedPos[i] || (i === 0 && p.coverPosition) || '50% 50%' }));
+            const savedRatios = Array.isArray(p.photoRatios) ? p.photoRatios : [];
+            compressedPhotoUrls = rawPhotos.map((url, i) => ({ src: url, kb: 45, pos: savedPos[i] || (i === 0 && p.coverPosition) || '50% 50%', ratio: savedRatios[i] || (i === 0 && p.coverRatio) || undefined }));
 
             // 🎯 پہلے سے محفوظ cover crop position بحال کریں (اگر موجود ہو)
             if (p.coverPosition) {
@@ -2016,7 +2031,7 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
             }
             renderPhotosManagerGrid();
             listingVideoUrl = p.videoUrl || ''; listingVideoPoster = p.videoPoster || '';
-            listingVideoCoverTime = Number(p.videoCoverTime) || 0; listingVideoCoverPos = p.videoCoverPosition || '50% 50%';
+            listingVideoCoverTime = Number(p.videoCoverTime) || 0; listingVideoCoverPos = p.videoCoverPosition || '50% 50%'; listingVideoRatio = p.videoRatio || p.coverRatio || '';
             setVideoUI(listingVideoUrl);
 
             // 4. Capacity
@@ -2272,7 +2287,7 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
                             // Instant local preview (base64) so the grid updates immediately —
                             // this preview is only ever used in the browser, never sent to Firebase.
                             const localPreviewUrl = canvas.toDataURL('image/jpeg', 0.7);
-                            const photoEntry = { src: localPreviewUrl, kb: 0, uploading: true, uploadFailed: false, pos: '50% 50%' };
+                            const photoEntry = { src: localPreviewUrl, kb: 0, uploading: true, uploadFailed: false, pos: '50% 50%', ratio: (img.width > img.height ? 'l' : 'p') };
                             compressedPhotoUrls.push(photoEntry);
                             renderPhotosManagerGrid();
 
@@ -2361,6 +2376,7 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
         const CLOUDINARY_CLOUD_NAME = "oilefjb4";
         const CLOUDINARY_UPLOAD_PRESET = "uozpal3u"; // Unsigned preset
         let listingVideoUrl = '';
+        let listingVideoRatio = '';   // 'p' tall / 'l' wide — chosen by the host (auto-detected the first time)
         let listingVideoPoster = '';
 
         function setVideoUI(url) {
@@ -2436,7 +2452,7 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
                         const wasTrimmed = res.duration && res.duration > 30;
                         // f_auto,q_auto,w_720,du_30: چھوٹی، تیز اور 30 سیکنڈ تک محدود ویڈیو؛ poster: پہلا فریم
                         listingVideoUrl = res.secure_url.replace('/upload/', '/upload/f_mp4,q_auto,w_720,du_30/');
-                        listingVideoCoverTime = 0; listingVideoCoverPos = '50% 50%';
+                        listingVideoCoverTime = 0; listingVideoCoverPos = '50% 50%'; listingVideoRatio = '';
                         listingVideoPoster = res.secure_url.replace('/upload/', '/upload/so_0,f_jpg,w_720/').replace(/\.[a-z0-9]+$/i, '.jpg');
                         setVideoUI(listingVideoUrl);
                         if (wasTrimmed) showToast("Video trimmed to 30 seconds.", "✂️");
@@ -2448,7 +2464,7 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
         }
 
         function removeListingVideo() {
-            listingVideoUrl = ''; listingVideoPoster = ''; listingVideoCoverTime = 0; listingVideoCoverPos = '50% 50%';
+            listingVideoUrl = ''; listingVideoPoster = ''; listingVideoCoverTime = 0; listingVideoCoverPos = '50% 50%'; listingVideoRatio = '';
             document.getElementById('prop-video-input').value = '';
             setVideoUI('');
         }
@@ -2468,7 +2484,7 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
 
                 grid.innerHTML += `
                     <div class="relative rounded-2xl overflow-hidden bg-white border ${isCover ? 'border-2 border-luxuryGreen' : 'border-gray-200'} p-1 flex flex-col space-y-1">
-                        <div class="aspect-[3/4] rounded-xl overflow-hidden relative bg-gray-100">
+                        <div class="${photo.ratio === 'l' ? 'aspect-[4/3]' : 'aspect-[3/4]'} rounded-xl overflow-hidden relative bg-gray-100">
                             <img src="${photo.src}" style="width:100%;height:100%;object-fit:cover;object-position:${pos}">
 
                             ${photo.uploading ? `
@@ -2555,15 +2571,37 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
             const img = document.getElementById('cover-crop-preview-img');
             document.getElementById('crop-photo-label').innerText = idx === 0 ? 'Main cover photo' : `Photo #${idx + 1}`;
             document.getElementById('cover-crop-modal').classList.remove('hidden');
-            img.onload = () => applyCropToUI(cropPosOf(photo));
+            const first = () => { if (!photo.ratio) photo.ratio = img.naturalWidth > img.naturalHeight ? 'l' : 'p'; syncCropRatioUI(); applyCropToUI(cropPosOf(photo)); };
+            img.onload = first;
             img.src = photo.src;
-            if (img.complete && img.naturalWidth) applyCropToUI(cropPosOf(photo));
+            if (img.complete && img.naturalWidth) first();
             bindCropDrag(document.getElementById('crop-frame'),
                 () => ({ w: img.naturalWidth, h: img.naturalHeight }),
                 () => cropPosOf(compressedPhotoUrls[cropIdx]),
                 pos => { if (compressedPhotoUrls[cropIdx]) { compressedPhotoUrls[cropIdx].pos = `${pos.x}% ${pos.y}%`; applyCropToUI(pos); } });
         }
         function openCoverCropModal() { openCropEditor(0); } // old name kept
+
+        // ===== Tall / Wide — the host decides how each photo is shown on Explore, Map, Favorites and the property page =====
+        function syncCropRatioUI() {
+            const ph = compressedPhotoUrls[cropIdx]; const r = (ph && ph.ratio) || 'p';
+            document.getElementById('crop-frame').dataset.r = r;
+            document.querySelectorAll('#crop-ratio-pick button').forEach(b => b.classList.toggle('on', b.classList.contains(r === 'l' ? 'rp-w' : 'rp-t')));
+        }
+        function setCropRatio(r) {
+            const ph = compressedPhotoUrls[cropIdx]; if (!ph) return;
+            ph.ratio = r; syncCropRatioUI();
+            requestAnimationFrame(() => applyCropToUI(cropPosOf(ph)));
+        }
+        function syncVideoRatioUI() {
+            const r = listingVideoRatio || 'p';
+            document.getElementById('vcover-frame').dataset.r = r;
+            document.querySelectorAll('#vcover-ratio-pick button').forEach(b => b.classList.toggle('on', b.classList.contains(r === 'l' ? 'rp-w' : 'rp-t')));
+        }
+        function setVideoRatio(r) {
+            listingVideoRatio = r; syncVideoRatioUI();
+            requestAnimationFrame(applyVideoCoverPos);
+        }
 
         function applyCropToUI(pos) {
             const img = document.getElementById('cover-crop-preview-img');
@@ -2621,12 +2659,15 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
             document.getElementById('video-cover-modal').classList.remove('hidden');
             const slider = document.getElementById('vcover-time');
             vid.onloadedmetadata = () => {
+                if (!listingVideoRatio) listingVideoRatio = vid.videoWidth > vid.videoHeight ? 'l' : 'p';
+                syncVideoRatioUI();
                 const dur = Math.min(30, vid.duration || 30);
                 slider.max = String(Math.max(0.5, dur - 0.1));
                 slider.value = String(Math.min(vcDraft.t, dur - 0.1));
                 onVideoCoverTime(slider.value);
                 applyVideoCoverPos();
             };
+            syncVideoRatioUI();
             vid.src = listingVideoUrl;
             vid.load();
             slider.value = String(vcDraft.t);
@@ -2680,7 +2721,7 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
             }
             if (!src) return '';
             const esc = v => String(v).replace(/"/g, '&quot;');
-            return `<div class="thumb43"><img src="${esc(src)}" style="object-position:${esc(pos)}" loading="lazy" alt="">${prop.videoUrl ? '<span style="position:absolute;left:8px;top:8px;background:rgba(0,0,0,.6);color:#fff;font:700 10px Inter,sans-serif;padding:3px 8px;border-radius:6px">▶ Video</span>' : ''}</div>`;
+            return `<div class="thumb43" style="aspect-ratio:${prop.coverRatio === 'l' ? '4/3' : '3/4'}"><img src="${esc(src)}" style="object-position:${esc(pos)}" loading="lazy" alt="">${prop.videoUrl ? '<span style="position:absolute;left:8px;top:8px;background:rgba(0,0,0,.6);color:#fff;font:700 10px Inter,sans-serif;padding:3px 8px;border-radius:6px">▶ Video</span>' : ''}</div>`;
         }
 
         function movePhoto(index, direction) {
@@ -2927,6 +2968,8 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
             const successfullyUploadedPhotos = compressedPhotoUrls.filter(p => !p.uploadFailed && p.src && !p.src.startsWith('data:'));
 
             const finalPhotoPositions = successfullyUploadedPhotos.map(p => p.pos || '50% 50%');
+            const finalPhotoRatios = successfullyUploadedPhotos.map(p => p.ratio || 'p');
+            const finalCoverRatio = listingVideoUrl ? (listingVideoRatio || 'p') : (finalPhotoRatios[0] || 'p');
             const finalPhotosList = (successfullyUploadedPhotos.length > 0)
                 ? successfullyUploadedPhotos.map(p => p.src)
                 : ["https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&q=80&w=1200"];
@@ -2943,11 +2986,13 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
             // 🆕 اگر ہوسٹ نے Host Dashboard میں پہلے سے Brand Link بنا رکھا ہے تو وہ خودکار
             // اس نئی listing سے بھی جڑ جائے (sunset-villas.likestays.co پر یہ بھی نظر آئے)
             const existingHostBrandSlug = await firebase.database().ref(`hostProfiles/${hostUid}/brandSlug`).once('value').then(s => s.val()).catch(() => null);
+            const existingBrandShowOthers = await firebase.database().ref(`hostProfiles/${hostUid}/brandShowOthers`).once('value').then(s => s.val() === true).catch(() => false);
 
             const propertyPayload = {
                 id: targetPropertyId,
                 slug: propertySlug,
                 hostBrandSlug: existingHostBrandSlug || null,
+                hostBrandShowOthers: existingBrandShowOthers,
                 name: String(title),
                 category: String(category),
                 city: String(city),
@@ -2982,6 +3027,9 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
                 videoPoster: listingVideoPoster || null,
                 coverPosition: finalPhotoPositions[0] || '50% 50%', // 🎯 main cover — which part shows on Explore / Map cards
                 photoPositions: finalPhotoPositions,                  // 🎯 visible part for every photo (same order as photos)
+                photoRatios: finalPhotoRatios,                        // 'p' tall / 'l' wide for every photo
+                coverRatio: finalCoverRatio,                          // shape of the card + property-page cover (first photo, or the video)
+                videoRatio: listingVideoUrl ? (listingVideoRatio || 'p') : null,
                 videoCoverTime: listingVideoUrl ? Number(listingVideoCoverTime) || 0 : null,
                 videoCoverPosition: listingVideoUrl ? listingVideoCoverPos : null,
                 currency: String(activeSelectedCurrency.code),

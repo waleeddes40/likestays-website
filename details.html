@@ -493,7 +493,7 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
         <!-- 1. PHOTO GALLERY -->
         <div id="gallery-container" class="w-full">
             <!-- 🎬 Shown instead of photos when the host added a video: the cover the host picked + tap to play -->
-            <div id="video-hero" class="hidden relative w-full aspect-[3/4] md:max-w-md md:mx-auto rounded-2xl overflow-hidden bg-gray-100 cursor-pointer border border-gray-200" onclick="openDetailsVideo()">
+            <div id="video-hero" class="hidden relative w-full aspect-[3/4] md:max-w-xl md:mx-auto rounded-2xl overflow-hidden bg-gray-100 cursor-pointer border border-gray-200" onclick="openDetailsVideo()">
                 <img id="video-hero-img" src="" alt="Video cover" class="w-full h-full object-cover">
                 <span class="vh-tag">▶ Video</span>
                 <button type="button" class="vh-play" aria-label="Play video"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg><span>Play video</span></button>
@@ -1497,6 +1497,9 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
             const heroWrap = document.getElementById('video-hero');
             const dtGrid = document.getElementById('desktop-gallery-grid');
             const mobWrap = document.getElementById('mobile-carousel-wrap');
+            // the host chose Tall or Wide for this listing's cover — the photo / video area follows it
+            const __ar = (activeProperty && activeProperty.coverRatio === 'l') ? '4/3' : '3/4';
+            mobWrap.style.aspectRatio = __ar; heroWrap.style.aspectRatio = __ar;
             if (hasVideo) {
                 // 🎬 video listing: show exactly the cover the host chose (never the dummy placeholder photo)
                 heroWrap.classList.remove('hidden');
@@ -2310,7 +2313,7 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
             const barInner = offerBarHTML(prop);
             return `
             <section class="feed-slide" data-id="${id}" onclick="if(!event.target.closest('button'))goToStay('${id}')">
-                <div class="cd-img">
+                <div class="cd-img" style="aspect-ratio:${prop.coverRatio === 'l' ? '4/3' : '3/4'}">
                     <div class="cd-track" onscroll="moreCardScroll('${id}', event)">${imgs}</div>
                     <div class="price-stack">${priceStackHTML(prop)}</div>
                     <button type="button" class="cd-fav${isFav ? ' on' : ''}" data-fav="${id}" onclick="toggleMoreFav(event,'${id}')" aria-label="Favourite">${HEART_SVG}</button>
