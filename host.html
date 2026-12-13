@@ -10,16 +10,16 @@
 <meta property="og:type" content="website"><meta property="og:title" id="og-t" content=""><meta property="og:description" id="og-d" content=""><meta property="og:image" id="og-i" content="">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <style>
-:root{--pg:#E6EEEC;--card:#DCE5E3;--card2:#EEF3F2;--bd:#C5D2CF;--ink:#0B0F0E;--mut:#3F4D4A;--acc:#2E6F65}
+:root{--pg:#E6EEEC;--card:#DCE5E3;--card2:#EEF3F2;--bd:#C5D2CF;--ink:#0B0F0E;--mut:#3F4D4A;--acc:#2E6F65;--on:#fff;--box:#fff}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--pg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-text-size-adjust:100%}
 a{color:inherit}
 img{max-width:100%}
 .wrap{max-width:1040px;margin:0 auto;padding:0 14px}
-.nav{position:sticky;top:0;z-index:30;background:rgba(230,238,236,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--bd)}
+.nav{position:sticky;top:0;z-index:30;background:var(--pg);border-bottom:1px solid var(--bd)}
 .nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
 .nav a{flex:none;text-decoration:none;font-weight:800;font-size:13px;padding:8px 14px;border-radius:999px;color:var(--mut)}
-.nav a.on{background:var(--acc);color:#fff}
+.nav a.on{background:var(--acc);color:var(--on)}
 .btns{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
 .bt{flex:1;min-width:120px;text-align:center;text-decoration:none;color:#fff!important;padding:12px;border-radius:14px;font-weight:900;font-size:14px}
 .bt.w{background:linear-gradient(135deg,#1EBE57,#25D366)}.bt.c{background:linear-gradient(135deg,#2DB84F,#34C759)}
@@ -31,18 +31,18 @@ h1,h2,h3{margin:0}
 .pcard{background:transparent;cursor:pointer;border-bottom:1px solid var(--bd);padding-bottom:20px}
 .pimg{position:relative;border-radius:18px;overflow:hidden;background:var(--card)}
 .pimg img{width:100%;height:100%;object-fit:cover;display:block}
-.pchip{position:absolute;left:10px;bottom:10px;background:rgba(11,15,14,.82);color:#fff;font-weight:800;font-size:13px;padding:6px 10px;border-radius:10px}
+.pchip{position:absolute;left:10px;bottom:10px;background:var(--acc);color:var(--on);font-weight:800;font-size:13px;padding:6px 10px;border-radius:10px}
 .ptitle{display:flex;justify-content:space-between;gap:8px;font-weight:800;font-size:15px;margin:10px 0 2px}
 .pcard .cd-meta{display:flex;gap:12px}
 .row{display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--bd);padding:12px 0;cursor:pointer}
 .row img{width:72px;height:72px;border-radius:12px;object-fit:cover;flex:none;background:var(--card)}
-.box{background:#fff;border:1px solid var(--bd);border-radius:18px;padding:16px;margin-bottom:12px}
-.box p{margin:0 0 8px;line-height:1.6;font-size:14px;color:#1d2a27;white-space:pre-line}
-.faq details{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.box{background:var(--box);border:1px solid var(--bd);border-radius:18px;padding:16px;margin-bottom:12px}
+.box p{margin:0 0 8px;line-height:1.6;font-size:14px;color:var(--ink);white-space:pre-line}
+.faq details{background:var(--box);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin-bottom:8px}
 .faq summary{font-weight:800;cursor:pointer}
 .faq p{margin:8px 0 0;font-size:14px;line-height:1.6;white-space:pre-line}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{text-decoration:none;font-size:12px;font-weight:800;background:#fff;border:1px solid var(--bd);border-radius:999px;padding:8px 12px}
+.chip{text-decoration:none;font-size:12px;font-weight:800;background:var(--box);border:1px solid var(--bd);border-radius:999px;padding:8px 12px}
 .foot{border-top:1px solid var(--bd);margin-top:20px;padding:20px 0 120px;font-size:13px;color:var(--mut)}
 .foot b{color:var(--ink)}
 .fab{position:fixed;right:16px;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;z-index:40;color:#fff!important;text-decoration:none;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.28)}
@@ -83,6 +83,7 @@ h1,h2,h3{margin:0}
 .feed-slide:last-child{border-bottom:0}
 
 </style>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700;900&family=Lora:wght@500;700&family=Nunito:wght@500;800&family=Playfair+Display:wght@500;700&family=Poppins:wght@400;600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 </head>
 <body>
 <div id="msg">Loading…</div>
@@ -199,6 +200,14 @@ function getSlug(){
   const q=new URLSearchParams(location.search);return q.get('site')||q.get('hotel')||q.get('subdomain')||null;
 }
 async function jget(path){const r=await fetch(DB+'/'+path+'.json');if(!r.ok)throw new Error('db '+r.status);return r.json()}
+const THEMES={
+ classic:{n:'Classic',d:'Fresh green · cover photo & property grid',pg:'#E6EEEC',card:'#DCE5E3',card2:'#EEF3F2',bd:'#C5D2CF',ink:'#0B0F0E',mut:'#3F4D4A',acc:'#2E6F65',on:'#fff',font:"'Inter',system-ui,sans-serif"},
+ hero:{n:'Luxury hero',d:'Dark & gold · full-screen photo',pg:'#12161A',card:'#1B2127',card2:'#1B2127',bd:'#2D353D',ink:'#F4EFE4',mut:'#B9B1A0',acc:'#D4AF37',on:'#14110A',font:"'Playfair Display',Georgia,serif"},
+ minimal:{n:'Clean & simple',d:'White, black & minimal · list view',pg:'#FFFFFF',card:'#F3F3F3',card2:'#FAFAFA',bd:'#E4E4E4',ink:'#111111',mut:'#555555',acc:'#111111',on:'#fff',font:"'DM Sans',system-ui,sans-serif"},
+ bar:{n:'Business card',d:'Navy blue · header bar & info chips',pg:'#EAF0F8',card:'#DCE6F3',card2:'#FFFFFF',bd:'#C6D4E8',ink:'#0F1B2D',mut:'#41536E',acc:'#1F4E9C',on:'#fff',font:"'Poppins',system-ui,sans-serif"},
+ map:{n:'Map first',d:'Warm sand & orange · location on top',pg:'#F6EFE4',card:'#EADFCB',card2:'#FFFBF4',bd:'#E3D5BF',ink:'#2B1D10',mut:'#6B5640',acc:'#C4571F',on:'#fff',font:"'Nunito',system-ui,sans-serif"}
+};
+function applyTheme(k){const t=THEMES[k]||THEMES.classic;const r=document.documentElement.style;[['--pg',t.pg],['--card',t.card],['--card2',t.card2],['--box',t.card2],['--bd',t.bd],['--ink',t.ink],['--mut',t.mut],['--acc',t.acc],['--on',t.on]].forEach(x=>r.setProperty(x[0],x[1]));document.body.style.fontFamily=t.font;document.body.style.background=t.pg;document.body.style.color=t.ink;document.querySelector('meta[name=theme-color]').content=t.pg}
 let S=null, PROPS=[], SLUG=null;
 
 async function boot(){
@@ -225,10 +234,11 @@ const tel=()=>String(S.phone||'').replace(/[^0-9+]/g,'');
 const waNum=()=>String(S.whatsapp||S.phone||'').replace(/[^0-9]/g,'');
 const mapHref=()=>/^https?:\/\//i.test(S.gmbLink||'')?S.gmbLink:(S.lat!=null?'https://www.google.com/maps?q='+S.lat+','+S.lng:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(S.address||''));
 function fullAddr(){return [S.address,S.locality,S.city,S.country].map(x=>String(x||'').trim()).filter(Boolean).filter((x,i,a)=>i===0||!String(a[0]).toLowerCase().includes(x.toLowerCase())).join(', ')}
-function logo(sz,ring){return `<div style="width:${sz}px;height:${sz}px;border-radius:50%;flex:none;border:${ring?4:0}px solid #fff;background:${S.logo?`url(${escH(S.logo)}) center/cover`:'#fff'};display:grid;place-items:center;font-weight:900;color:var(--acc);font-size:${Math.round(sz/3)}px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.12)">${S.logo?'':escH((S.name[0]||'L').toUpperCase())}</div>`}
-function buttons(){return `<div class="btns">${waNum()?`<a class="bt w" href="https://wa.me/${waNum()}" target="_blank" rel="noopener">WhatsApp</a>`:''}${tel()?`<a class="bt c" href="tel:${tel()}">Call ${escH(S.phone)}</a>`:''}</div>`}
-const G='linear-gradient(135deg,#2E6F65,#6fa79d)';
-const cover=()=>S.photos&&S.photos[0]?`url(${escH(S.photos[0])}) center/cover`:G;
+function logo(sz,ring){return `<div style="width:${sz}px;height:${sz}px;border-radius:50%;flex:none;border:${ring?4:0}px solid var(--pg);background:${S.logo?`url(${escH(S.logo)}) center/cover`:'var(--box)'};display:grid;place-items:center;font-weight:900;color:var(--acc);font-size:${Math.round(sz/3)}px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.12)">${S.logo?'':escH((S.name[0]||'L').toUpperCase())}</div>`}
+function gchip(){const L=[];if(/^https?:\/\//i.test(S.gmbLink||''))L.push(`<a class="chip" href="${escH(S.gmbLink)}" target="_blank" rel="noopener">⭐ Google Business Profile</a>`);if(/^https?:\/\//i.test(S.extraLink||''))L.push(`<a class="chip" href="${escH(S.extraLink)}" target="_blank" rel="noopener me">🔗 More</a>`);return L.length?`<div class="chips" style="margin-top:10px">${L.join('')}</div>`:''}
+function buttons(){return `<div class="btns">${waNum()?`<a class="bt w" href="https://wa.me/${waNum()}" target="_blank" rel="noopener">WhatsApp</a>`:''}${tel()?`<a class="bt c" href="tel:${tel()}">Call ${escH(S.phone)}</a>`:''}</div>${gchip()}`}
+const coverUrl=()=>S.cover||(S.photos&&S.photos[0])||'';
+const cover=()=>coverUrl()?`url(${escH(coverUrl())}) center/cover`:'linear-gradient(135deg,var(--acc),var(--card))';
 function mapPic(h){
   if(S.lat==null||S.lng==null)return '';
   const z=15,n=Math.pow(2,z),fx=(S.lng+180)/360*n,sl=Math.sin(S.lat*Math.PI/180),fy=(.5-Math.log((1+sl)/(1-sl))/(4*Math.PI))*n,px=fx*256,py=fy*256;
@@ -239,6 +249,7 @@ function mapPic(h){
 /* ---------- property cards ---------- */
 function priceText(p){const c=p.currencySymbol||'';return p.dailyPrice||p.price?`${escH(c)}${escH(p.dailyPrice||p.price)} <small style="font-weight:600">/day</small>`:''}
 function card(p){
+  p={...p,gmbLink:p.gmbLink||S.gmbLink,lat:(p.lat!=null&&p.lat!=='')?p.lat:S.lat,lng:(p.lng!=null&&p.lng!=='')?p.lng:S.lng};
   const ph=(p.photos&&p.photos[0])||p.image||'';const id=escH(p.id);
   const meta=[(p.maxGuests!=null?['<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/>',p.maxGuests]:null),(p.bedrooms!=null?['<path d="M3 18V6M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.5"/>',p.bedrooms]:null),(p.bathrooms!=null?['<path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3zM6 12V6a2 2 0 0 1 3.5-1.3"/>',p.bathrooms]:null)].filter(Boolean).map(m=>`<span style="display:flex;align-items:center;gap:4px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${m[0]}</svg>${escH(m[1])}</span>`).join('');
   const rt=p.coverRatio==='l'?'4/3':'3/4';
@@ -252,7 +263,7 @@ function head(t){
   const nm=escH(S.name),ad=escH(fullAddr());
   if(t==='hero')return `<div style="position:relative;min-height:300px;background:${cover()};display:flex;align-items:flex-end"><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2),rgba(0,0,0,.75))"></div><div class="wrap" style="position:relative;width:100%;padding-bottom:20px;color:#fff;display:flex;gap:14px;align-items:flex-end">${logo(76,1)}<div style="min-width:0"><h1 style="font-size:26px;line-height:1.15">${nm}</h1><div style="font-size:13px;opacity:.92;margin-top:4px">${ad}</div></div></div></div><div class="wrap">${buttons()}</div>`;
   if(t==='minimal')return `<div class="wrap" style="text-align:center;padding-top:28px"><div style="display:flex;justify-content:center">${logo(84,0)}</div><h1 style="font-size:26px;margin-top:12px">${nm}</h1><div style="color:var(--mut);font-size:14px;margin-top:4px">${ad}</div>${buttons()}</div>`;
-  if(t==='bar')return `<div style="background:var(--acc);color:#fff"><div class="wrap" style="display:flex;align-items:center;gap:12px;padding-top:14px;padding-bottom:14px">${logo(48,0)}<h1 style="font-size:19px;flex:1;min-width:0">${nm}</h1>${tel()?`<a href="tel:${tel()}" style="background:rgba(255,255,255,.22);padding:9px 14px;border-radius:999px;font-weight:800;font-size:13px;text-decoration:none;color:#fff">📞 Call</a>`:''}</div></div><div class="wrap" style="padding-top:14px"><div class="chips"><a class="chip" href="${escH(mapHref())}" target="_blank" rel="noopener">📍 ${ad}</a>${tel()?`<a class="chip" href="tel:${tel()}">📞 ${escH(S.phone)}</a>`:''}${S.hours?`<span class="chip">🕒 ${escH(S.hours)}</span>`:''}</div>${buttons()}</div>`;
+  if(t==='bar')return `<div style="background:var(--acc);color:var(--on)"><div class="wrap" style="display:flex;align-items:center;gap:12px;padding-top:14px;padding-bottom:14px">${logo(48,0)}<h1 style="font-size:19px;flex:1;min-width:0">${nm}</h1>${tel()?`<a href="tel:${tel()}" style="background:rgba(255,255,255,.22);padding:9px 14px;border-radius:999px;font-weight:800;font-size:13px;text-decoration:none;color:var(--on)">📞 Call</a>`:''}</div></div><div class="wrap" style="padding-top:14px"><div class="chips"><a class="chip" href="${escH(mapHref())}" target="_blank" rel="noopener">📍 ${ad}</a>${tel()?`<a class="chip" href="tel:${tel()}">📞 ${escH(S.phone)}</a>`:''}${S.hours?`<span class="chip">🕒 ${escH(S.hours)}</span>`:''}</div>${buttons()}</div>`;
   if(t==='map')return `<div class="wrap" style="padding-top:14px">${mapPic(190)}<div style="display:flex;gap:14px;align-items:center;margin-top:14px">${logo(60,0)}<div style="min-width:0"><h1 style="font-size:22px">${nm}</h1><div style="color:var(--mut);font-size:13px;margin-top:3px">${ad}</div></div></div>${buttons()}</div>`;
   return `<div style="height:200px;background:${cover()}"></div><div class="wrap" style="margin-top:-44px">${logo(88,1)}<h1 style="font-size:24px;margin-top:10px">${nm}</h1><div style="color:var(--mut);font-size:14px;margin-top:4px">${ad}</div>${S.about?`<p style="margin:10px 0 0;font-size:14px;line-height:1.6;color:#1d2a27">${escH(S.about)}</p>`:''}${buttons()}</div>`;
 }
@@ -264,23 +275,32 @@ function list(t){
 }
 
 /* ---------- pages ---------- */
-const PAGES=[['home','Home'],['about','About'],['faq','FAQ'],['policies','Policies'],['contact','Contact']];
+const PAGES=[['home','Home'],['about','About'],['faq','FAQ'],['policies','Policies'],['contact','Contact'],['privacy','Privacy'],['terms','Terms']];
 function pageHome(t){return head(t)+`<div class="wrap sec"><h2>Our properties</h2>${list(t)}${(t!=='map'&&S.lat!=null)?`<h2 style="margin-top:26px">Location</h2>${mapPic(220)}`:''}</div>`}
 function pageAbout(){
   const a=S.aboutPage||{};const why=(a.why||[]);
-  return `<div class="wrap sec"><h2>About ${escH(S.name)}</h2><div class="box">${(a.story||S.about)?`<p>${escH(a.story||S.about)}</p>`:'<p>Welcome! Contact us for details.</p>'}${a.founder?`<p><b>Managed by:</b> ${escH(a.founder)}</p>`:''}${a.since?`<p><b>Hosting since:</b> ${escH(a.since)}</p>`:''}</div>${why.length?`<div class="box"><h3 style="margin-bottom:8px">Why choose us</h3>${why.map(w=>`<p>✓ ${escH(w)}</p>`).join('')}</div>`:''}${(S.photos&&S.photos.length>1)?`<div class="grid g3">${S.photos.slice(1).map(p=>`<img src="${escH(p)}" loading="lazy" alt="" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px">`).join('')}</div>`:''}</div>`;
+  return `<div class="wrap sec"><h2>About ${escH(S.name)}</h2><div class="box">${(a.story||S.about)?`<p>${escH(a.story||S.about)}</p>`:'<p>Welcome! Contact us for details.</p>'}${a.founder?`<p><b>Managed by:</b> ${escH(a.founder)}</p>`:''}</div>${why.length?`<div class="box"><h3 style="margin-bottom:8px">Why choose us</h3>${why.map(w=>`<p>✓ ${escH(w)}</p>`).join('')}</div>`:''}${(S.photos&&S.photos.length>1)?`<div class="grid g3">${S.photos.slice(1).map(p=>`<img src="${escH(p)}" loading="lazy" alt="" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px">`).join('')}</div>`:''}</div>`;
 }
 function pageFaq(){const f=S.faq||[];return `<div class="wrap sec"><h2>Frequently asked questions</h2><div class="faq">${f.length?f.map(x=>`<details><summary>${escH(x.q)}</summary><p>${escH(x.a)}</p></details>`).join(''):'<div class="box"><p>No questions yet.</p></div>'}</div></div>`}
-function pagePolicies(){const p=S.policies||{};const items=[['Check-in & check-out',p.checkin],['Cancellation & payment',p.cancellation],['House rules',p.rules],['Good to know',p.extra]].filter(x=>x[1]);return `<div class="wrap sec"><h2>Policies</h2>${items.length?items.map(x=>`<div class="box"><h3 style="margin-bottom:6px">${x[0]}</h3><p>${escH(x[1])}</p></div>`).join(''):'<div class="box"><p>Please contact us for our policies.</p></div>'}</div>`}
+function rulesText(){const p=S.policies||{},t=p.ticks||{};const L=[];
+ [['a_smoking','Smoking indoors'],['a_pets','Pets'],['a_parties','Parties / events'],['a_shoots','Photo shoots']].forEach(x=>L.push((t[x[0]]?'✓ ':'✗ ')+x[1]+': '+(t[x[0]]?'Allowed':'Not allowed')));
+ [['r_id','Valid ID required at check-in'],['r_family','Families & married couples only'],['r_visitors','No outside visitors'],['r_quiet','Quiet hours after 10 PM'],['r_shoes','No outdoor shoes inside'],['r_advance','Advance payment required']].forEach(x=>{if(t[x[0]])L.push('✓ '+x[1])});
+ if(p.ruleExtra)L.push('✓ '+p.ruleExtra); if(p.rules)L.push(p.rules);
+ return (p.ticks||p.ruleExtra||p.rules)?L.join('\n'):''}
+function pagePolicies(){const p=S.policies||{};const items=[['Check-in & check-out',p.checkin],['Cancellation & payment',p.cancellation],['House rules',rulesText()],['Good to know',p.extra]].filter(x=>x[1]);return `<div class="wrap sec"><h2>Policies</h2>${items.length?items.map(x=>`<div class="box"><h3 style="margin-bottom:6px">${x[0]}</h3><p>${escH(x[1])}</p></div>`).join(''):'<div class="box"><p>Please contact us for our policies.</p></div>'}</div>`}
 function socials(){const so=S.social||{};const L=[['Facebook',S.facebook],['Instagram',S.instagram],['TikTok',so.tiktok],['X',so.x],['Pinterest',so.pinterest],['YouTube',so.youtube],['LinkedIn',so.linkedin],['Telegram',so.telegram],['Website',so.website]].filter(x=>/^https?:\/\//i.test(x[1]||''));return L.length?`<div class="chips" style="margin-top:10px">${L.map(x=>`<a class="chip" href="${escH(x[1])}" target="_blank" rel="noopener me">${x[0]}</a>`).join('')}</div>`:''}
+
+function legalBox(title,custom,def){return `<div class="wrap sec"><h2>${title}</h2><div class="box"><p>${escH(custom||def)}</p></div></div>`}
+function pagePrivacy(){const n=S.name,c=(S.email||S.phone||'');return legalBox('Privacy policy',(S.legal||{}).privacy,`Privacy policy of ${n}\n\nWhat we collect: when you contact us by phone, WhatsApp, email or a booking request, we receive the details you share (name, phone number, email, travel dates, number of guests).\n\nHow we use it: only to answer your enquiry, confirm and manage your stay, and improve our service. We do not sell your personal information.\n\nSharing: we share details only with the people needed to serve you (for example the property host) or when the law requires it.\n\nSecurity & retention: we keep your information only as long as needed and take reasonable steps to protect it.\n\nYour choices: you may ask us to correct or delete your information at any time.\n\nContact: ${c}`)}
+function pageTerms(){const n=S.name;return legalBox('Terms & conditions',(S.legal||{}).terms,`Terms & conditions of ${n}\n\nBookings: a booking is confirmed only after we confirm it with you by phone, WhatsApp or email.\n\nPrices & payment: prices are shown per day on each property and may change with season or availability. Payment methods and any advance are agreed at booking.\n\nCheck-in / check-out: see our Policies page. Valid ID may be required at arrival.\n\nGuest responsibility: please respect the house rules and the property; guests are responsible for damage caused during their stay.\n\nCancellation: see our Policies page or ask us before booking.\n\nLiability: we do our best to describe each property accurately; we are not liable for events outside our control.\n\nContact: ${S.phone||S.email||''}`)}
 function pageContact(){return `<div class="wrap sec"><h2>Contact us</h2><div class="box"><p><b>${escH(S.name)}</b></p><p>📍 ${escH(fullAddr())}</p>${S.phone?`<p>📞 <a href="tel:${tel()}">${escH(S.phone)}</a></p>`:''}${S.email?`<p>✉️ <a href="mailto:${escH(S.email)}">${escH(S.email)}</a></p>`:''}${S.hours?`<p>🕒 ${escH(S.hours)}</p>`:''}${buttons()}${socials()}</div>${mapPic(240)}</div>`}
 
 function render(){
-  const t=S.template||'classic';
+  const t=THEMES[S.template]?S.template:'classic';applyTheme(t);
   const pg=(location.hash||'#home').slice(1);const cur=PAGES.find(p=>p[0]===pg)?pg:'home';
-  const body=cur==='about'?pageAbout():cur==='faq'?pageFaq():cur==='policies'?pagePolicies():cur==='contact'?pageContact():pageHome(t);
+  const body=cur==='privacy'?pagePrivacy():cur==='terms'?pageTerms():cur==='about'?pageAbout():cur==='faq'?pageFaq():cur==='policies'?pagePolicies():cur==='contact'?pageContact():pageHome(t);
   const nav=`<div class="nav"><div class="wrap">${PAGES.map(p=>`<a href="#${p[0]}" class="${p[0]===cur?'on':''}">${p[1]}</a>`).join('')}</div></div>`;
-  const foot=`<div class="foot"><div class="wrap"><b>${escH(S.name)}</b><br>${escH(fullAddr())}${S.phone?'<br>'+escH(S.phone):''}${socials()}<div style="margin-top:14px;font-size:12px">Website powered by <a href="https://likestays.co/" style="font-weight:800">LikeStays</a></div></div></div>`;
+  const foot=`<div class="foot"><div class="wrap"><b>${escH(S.name)}</b><br>${escH(fullAddr())}${S.phone?'<br>'+escH(S.phone):''}${socials()}<div style="margin-top:14px;font-size:12px"><div style="margin-top:10px"><a href="#privacy">Privacy</a> · <a href="#terms">Terms</a> · <a href="#contact">Contact</a></div><div style="margin-top:10px;font-size:12px">Website powered by <a href="https://likestays.co/" style="font-weight:800">LikeStays</a></div></div></div></div>`;
   const fabs=`${tel()?`<a class="fab c" href="tel:${tel()}" aria-label="Call">${CALL_SVG}</a>`:''}${waNum()?`<a class="fab w" href="https://wa.me/${waNum()}" target="_blank" rel="noopener" aria-label="WhatsApp">${WA_SVG}</a>`:''}`;
   const app=document.getElementById('app');app.innerHTML=nav+body+foot+fabs;app.style.display='block';document.getElementById('msg').style.display='none';
   seo(cur);
@@ -288,15 +308,15 @@ function render(){
 window.addEventListener('hashchange',()=>{if(S){render();window.scrollTo(0,0)}});
 
 function seo(cur){
-  const city=S.city||'';const label={home:'',about:' – About',faq:' – FAQ',policies:' – Policies',contact:' – Contact'}[cur]||'';
+  const city=S.city||'';const label={home:'',about:' – About',faq:' – FAQ',policies:' – Policies',contact:' – Contact',privacy:' – Privacy policy',terms:' – Terms'}[cur]||'';
   document.title=S.name+(city?' | Apartments in '+city:'')+label;
   const desc=(S.about||(S.aboutPage&&S.aboutPage.story)||('Book direct at '+S.name+(city?' in '+city:'')+'. Call or WhatsApp '+(S.phone||''))).replace(/\s+/g,' ').slice(0,160);
   document.querySelector('meta[name=description]').content=desc;
   const url=location.origin+location.pathname;document.getElementById('canon').href=url;
-  document.getElementById('og-t').content=document.title;document.getElementById('og-d').content=desc;document.getElementById('og-i').content=(S.photos&&S.photos[0])||S.logo||'';
+  document.getElementById('og-t').content=document.title;document.getElementById('og-d').content=desc;document.getElementById('og-i').content=coverUrl()||S.logo||'';
   if(S.logo){let l=document.querySelector('link[rel=icon]');l.href=S.logo}
   const so=S.social||{};const same=[S.gmbLink,S.facebook,S.instagram,so.tiktok,so.x,so.pinterest,so.youtube,so.linkedin,so.telegram,so.website].filter(u=>/^https?:\/\//i.test(u||''));
-  const ld=[{'@context':'https://schema.org','@type':'LodgingBusiness','@id':location.origin+'/#business',name:S.name,url:location.origin+'/',telephone:S.phone||undefined,email:S.email||undefined,image:(S.photos&&S.photos.length)?S.photos.slice(0,4):(S.logo||undefined),logo:S.logo||undefined,description:desc,
+  const ld=[{'@context':'https://schema.org','@type':'LodgingBusiness','@id':location.origin+'/#business',name:S.name,url:location.origin+'/',telephone:S.phone||undefined,email:S.email||undefined,image:[coverUrl()].concat(S.photos||[]).filter(Boolean).slice(0,4).length?[coverUrl()].concat(S.photos||[]).filter(Boolean).slice(0,4):(S.logo||undefined),logo:S.logo||undefined,description:desc,
     address:{'@type':'PostalAddress',streetAddress:S.address||'',addressLocality:S.city||'',addressCountry:S.country||'',postalCode:S.zip||undefined},
     geo:(S.lat!=null&&S.lng!=null)?{'@type':'GeoCoordinates',latitude:S.lat,longitude:S.lng}:undefined,hasMap:/^https?:\/\//i.test(S.gmbLink||'')?S.gmbLink:undefined,
     openingHours:/24/.test(S.hours||'24/7')?'Mo-Su 00:00-23:59':undefined,priceRange:PROPS.length?'$$':undefined,sameAs:same.length?same:undefined}];

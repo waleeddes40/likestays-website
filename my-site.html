@@ -496,6 +496,7 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
 .ls-tabs button{flex:1;padding:11px;border-radius:12px;font-weight:900;font-size:13px;border:1px solid #C5D2CF;background:#EEF3F2;color:#0B0F0E;cursor:pointer}
 .ls-tabs button.act{background:#2E6F65;color:#fff;border-color:#2E6F65}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700;900&family=Lora:wght@500;700&family=Nunito:wght@500;800&family=Playfair+Display:wght@500;700&family=Poppins:wght@400;600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 </head>
 <body class="no-scrollbar bg-softMint text-gray-800 pb-48 relative">
 
@@ -518,11 +519,7 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
                 <span>◀</span> <span class="uppercase tracking-wider">Dashboard</span>
             </button>
             <button type="button" class="ls-lang-btn" aria-label="Language" onclick="window.LanguageEngine&&LanguageEngine.openModal()"><span class="ls-lang-ico"></span></button>
-
-            <!-- ADD NEW PROPERTY -->
-            <button type="button" onclick="startNewListing()" class="neu-btn-green text-white px-3.5 py-1.5 rounded-xl text-xs font-black flex items-center space-x-1.5 cursor-pointer hover:scale-105">
-                <span>➕</span> <span>Add Property</span>
-            </button>
+            <span style="width:70px"></span>
         </div>
     </header>
 
@@ -541,6 +538,7 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
 
         <!-- LISTINGS GRID -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 text-left" id="my-listings-cards-container"></div>
+        <button type="button" onclick="startNewListing()" class="neu-btn-green text-white w-full py-4 rounded-2xl text-sm font-black flex items-center justify-center space-x-2 cursor-pointer" style="margin-top:6px"><span>➕</span> <span>Add Property</span></button>
     </main>
 
     <!-- ========================================================================= -->
@@ -666,83 +664,78 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
 <div class="ls-tabs"><button type="button" class="act" onclick="lsTab('site')">🏢 My Business Site</button><button type="button" class="" onclick="lsTab('props')">🏠 My Properties</button></div>
 <div class="wrap">
   <div class="card">
-    <h2>1. Business name &amp; logo</h2>
-    <div class="logo-box">
-      <div class="logo" id="logo-box" onclick="document.getElementById('logo-in').click()"><span>Tap to add logo</span></div>
-      <div style="flex:1;min-width:0">
-        <label style="margin-top:0">Business name *</label>
-        <input id="f-name" maxlength="80" placeholder="e.g. Cozy Apartments Bahria Town Lahore" oninput="SITE.paint()">
-      </div>
+    <h2>1. Cover photo, logo &amp; business name</h2>
+    <div id="cover-box" onclick="document.getElementById('cover-in').click()" style="position:relative;height:150px;border-radius:16px;border:2px dashed var(--bd);background:var(--card2) center/cover;cursor:pointer;display:grid;place-items:center">
+      <span id="cover-hint" style="font-weight:800;font-size:13px;color:var(--mut);background:rgba(255,255,255,.85);padding:8px 14px;border-radius:99px">📷 Tap here to add your cover photo</span>
+      <div class="logo" id="logo-box" onclick="event.stopPropagation();document.getElementById('logo-in').click()" style="position:absolute;left:14px;bottom:-36px;width:84px;height:84px;border:3px solid #fff;background:#fff"><span>Tap to add logo</span></div>
     </div>
+    <input type="file" id="cover-in" accept="image/*" hidden onchange="SITE.uploadCover(this)">
     <input type="file" id="logo-in" accept="image/*" hidden onchange="SITE.uploadLogo(this)">
-    <p class="hint">Use exactly the same name as on your Google Business Profile.</p>
-    <label>About your business</label>
-    <textarea id="f-about" maxlength="600" placeholder="Short description guests will read (what you offer, area, why choose you)" oninput="SITE.paint()"></textarea>
-  </div>
-  <div class="card">
-    <h2>2. Photos</h2>
-    <p class="hint" style="margin-top:0">First photo is the cover of your site. Up to 8 photos.</p>
-    <div class="gal" id="gal"></div>
-    <input type="file" id="ph-in" accept="image/*" multiple hidden onchange="SITE.uploadPhotos(this)">
-  </div>
-  <div class="card">
-    <h2>3. Phone &amp; contact</h2>
-    <label style="margin-top:0">Phone number * (with country code)</label>
-    <input id="f-phone" type="tel" inputmode="tel" placeholder="+923215596550" oninput="SITE.paint()">
-    <label>WhatsApp number (leave empty if same as phone)</label>
-    <input id="f-wa" type="tel" inputmode="tel" placeholder="+923215596550">
-    <label>Email (optional)</label>
-    <input id="f-email" type="email" placeholder="you@example.com">
-</div>
-  <div class="card">
-    <h2>4. Address &amp; location</h2>
-    <label style="margin-top:0">Full address * (one line)</label>
-    <input id="f-addr" autocomplete="off" placeholder="e.g. Sector C, Bahria Town, Lahore, Pakistan" oninput="SITE.addrTyped()" onblur="SITE.detectAddr()">
-    <p class="hint" id="addr-note">Street/building, area, city, country. City and country are detected automatically. Keep it the same as on Google.</p>
-    <label>Google Business Profile / Google Maps link</label>
-    <div class="row"><input id="f-gmb" type="url" placeholder="https://maps.app.goo.gl/..." oninput="SITE.gmbTyped()" onpaste="setTimeout(SITE.resolveGmb,60)"><button class="btn fix" type="button" onclick="SITE.resolveGmb()">Get</button></div>
-    <p class="note gr" id="site-gmb-note">Paste your link and the pin is set automatically.</p>
+    <div style="height:44px"></div>
+    <label style="margin-top:0">Business / property name * (same as Google Business Profile)</label>
+    <input id="f-name" maxlength="80" placeholder="Business / property name" oninput="SITE.paint()">
+    <label>Full address * (one line)</label>
+    <input id="f-addr" autocomplete="off" placeholder="Full address" oninput="SITE.addrTyped()" onblur="SITE.detectAddr()">
+    <p class="hint" id="addr-note">Street/building, town, city, country — the same as on Google. City and country are detected automatically.</p>
+    <label>Google Business Profile link (Google Maps share link)</label>
+    <div class="row"><input id="f-gmb" type="url" placeholder="https://maps.app.goo.gl/..." oninput="SITE.gmbTyped()" onpaste="setTimeout(SITE.resolveGmb,60)"><button class="btn fix" type="button" onclick="SITE.resolveGmb(true)">Accept</button></div>
+    <p class="note gr" id="site-gmb-note">Paste the link from your Google Business Profile (Share → Copy link) and tap Accept. The map below moves to that place automatically.</p>
+    <a id="gmb-test" href="#" target="_blank" rel="noopener" style="display:none;font-size:12px;font-weight:800;color:var(--acc)">🔗 Open this link to check</a>
     <div id="map"></div>
     <p class="hint" id="coords">Drag the pin to the exact spot if needed.</p>
+    <label>Short intro (one or two lines)</label>
+    <textarea id="f-about" maxlength="600" style="min-height:70px" placeholder="Short intro" oninput="SITE.paint()"></textarea>
   </div>
   <div class="card">
-    <h2>6. Social links <small style="text-transform:none;letter-spacing:0;color:#6b7a77">(all optional)</small></h2>
-    <div class="row"><div><label style="margin-top:0">Facebook</label><input id="f-fb" type="url" placeholder="https://facebook.com/..."></div><div><label style="margin-top:0">Instagram</label><input id="f-ig" type="url" placeholder="https://instagram.com/..."></div></div>
-    <div class="row"><div><label>TikTok</label><input id="f-tt" type="url" placeholder="https://tiktok.com/@..."></div><div><label>X (Twitter)</label><input id="f-x" type="url" placeholder="https://x.com/..."></div></div>
-    <div class="row"><div><label>Pinterest</label><input id="f-pin" type="url" placeholder="https://pinterest.com/..."></div><div><label>YouTube</label><input id="f-yt" type="url" placeholder="https://youtube.com/@..."></div></div>
-    <div class="row"><div><label>LinkedIn</label><input id="f-li" type="url" placeholder="https://linkedin.com/..."></div><div><label>Telegram</label><input id="f-tg" type="url" placeholder="https://t.me/..."></div></div>
-    <label>Your own website (optional)</label><input id="f-web" type="url" placeholder="https://...">
-  </div>
+    <h2>2. Phone &amp; contact</h2>
+    <label style="margin-top:0">Phone number * (with country code)</label>
+    <input id="f-phone" type="tel" inputmode="tel" placeholder="Phone number with country code" oninput="SITE.paint()">
+    <label>WhatsApp number (leave empty if same as phone)</label>
+    <input id="f-wa" type="tel" inputmode="tel" placeholder="WhatsApp number (optional)">
+    <label>Email (optional)</label>
+    <input id="f-email" type="email" placeholder="Email address">
+    <label>Extra contact link (Telegram / any, optional)</label>
+    <input id="f-extra" type="url" placeholder="Link (optional)">
+</div>
   <div class="card">
-    <h2>7. About page</h2>
+    <h2>3. About page</h2>
     <p class="hint" style="margin-top:0">This becomes the “About us” page of your website — it builds trust with guests and with Google.</p>
     <label>Our story</label>
-    <textarea id="f-ab-story" style="min-height:140px" maxlength="3000" placeholder="Who you are, how you started, what guests can expect…"></textarea>
-    <div class="row"><div><label>Owner / manager name</label><input id="f-ab-founder" placeholder="e.g. Ali Khan"></div><div><label>Hosting since (year)</label><input id="f-ab-since" inputmode="numeric" maxlength="4" placeholder="2019"></div></div>
+    <textarea id="f-ab-story" style="min-height:140px" maxlength="3000" placeholder="Write here…"></textarea>
+    <label>Owner / manager name</label><input id="f-ab-founder" placeholder="Name">
     <label>Why choose us (one point per line)</label>
-    <textarea id="f-ab-why" style="min-height:100px" placeholder="Walking distance to Jasmine Mall&#10;24/7 reception&#10;Free parking"></textarea>
+    <textarea id="f-ab-why" style="min-height:100px" placeholder="One point per line"></textarea>
     <label>Reception / support hours</label>
-    <input id="f-hours" placeholder="24/7 — or e.g. 9am to 11pm">
+    <input id="f-hours" placeholder="Support hours">
   </div>
   <div class="card">
-    <h2>8. FAQ page</h2>
+    <h2>4. FAQ page</h2>
     <p class="hint" style="margin-top:0">Common questions guests ask. Add as many as you like.</p>
     <div id="faq-list"></div>
     <button class="btn ghost" type="button" style="width:100%;margin-top:6px" onclick="SITE.addFaq()">＋ Add a question</button>
   </div>
   <div class="card">
-    <h2>9. Policies page</h2>
+    <h2>5. Policies page</h2>
     <label style="margin-top:0">Check-in &amp; check-out</label>
-    <textarea id="f-p-checkin" placeholder="Check-in from 2 PM, check-out by 12 PM. ID required at arrival…"></textarea>
+    <textarea id="f-p-checkin" placeholder="Write here…"></textarea>
     <label>Cancellation &amp; payment</label>
-    <textarea id="f-p-cancel" placeholder="Free cancellation up to 48 hours. Payment methods accepted…"></textarea>
-    <label>House rules</label>
-    <textarea id="f-p-rules" placeholder="No smoking indoors. Quiet hours after 11 PM…"></textarea>
+    <textarea id="f-p-cancel" placeholder="Write here…"></textarea>
+    <label>House rules — tick what applies</label>
+    <div id="rules-ticks"></div>
+    <input id="f-p-rule-extra" placeholder="Any other rule (optional)" style="margin-top:8px">
     <label>Anything else guests should know</label>
-    <textarea id="f-p-extra" placeholder="Parking, extra beds, pets, nearby services…"></textarea>
+    <textarea id="f-p-extra" placeholder="Write here…"></textarea>
   </div>
   <div class="card">
-    <h2>10. Your website link</h2>
+    <h2>6. Privacy &amp; terms pages</h2>
+    <p class="hint" style="margin-top:0">Google likes websites with Contact, Privacy and Terms pages. We create them automatically for you. Write your own text here only if you want to replace ours.</p>
+    <label>Privacy policy (optional)</label>
+    <textarea id="f-lg-priv" placeholder="Leave empty to use the standard privacy policy"></textarea>
+    <label>Terms &amp; conditions (optional)</label>
+    <textarea id="f-lg-terms" placeholder="Leave empty to use the standard terms"></textarea>
+  </div>
+  <div class="card">
+    <h2>7. Your website link</h2>
     <div class="live" id="live"></div>
     <label style="margin-top:0">Choose your link</label>
     <div class="sub"><input id="f-slug" maxlength="30" placeholder="yourname" autocomplete="off" oninput="SITE.slugTyped()"><span>.likestays.co</span></div>
@@ -751,11 +744,21 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
     <p class="hint">Use this link as the Website on your Google Business Profile, and on Facebook / Instagram.</p>
   </div>
   <div class="card">
-    <h2>11. Choose your website design</h2>
+    <h2>8. Choose your website design</h2>
     <p class="hint" style="margin-top:0">Pick the look of your website. Guests will see exactly this design on your link. You can change it any time.</p>
     <div id="tpl-list"></div>
   </div>
 </div>
+
+
+  <div class="card">
+    <h2>9. Social links <small style="text-transform:none;letter-spacing:0;color:#6b7a77">(all optional)</small></h2>
+    <div class="row"><div><label style="margin-top:0">Facebook</label><input id="f-fb" type="url" placeholder="https://facebook.com/..."></div><div><label style="margin-top:0">Instagram</label><input id="f-ig" type="url" placeholder="https://instagram.com/..."></div></div>
+    <div class="row"><div><label>TikTok</label><input id="f-tt" type="url" placeholder="https://tiktok.com/@..."></div><div><label>X (Twitter)</label><input id="f-x" type="url" placeholder="https://x.com/..."></div></div>
+    <div class="row"><div><label>Pinterest</label><input id="f-pin" type="url" placeholder="https://pinterest.com/..."></div><div><label>YouTube</label><input id="f-yt" type="url" placeholder="https://youtube.com/@..."></div></div>
+    <div class="row"><div><label>LinkedIn</label><input id="f-li" type="url" placeholder="https://linkedin.com/..."></div><div><label>Telegram</label><input id="f-tg" type="url" placeholder="https://t.me/..."></div></div>
+    <label>Your own website (optional)</label><input id="f-web" type="url" placeholder="https://...">
+  </div>
 <div class="save"><button class="btn" id="save-btn" onclick="SITE.saveAll()">💾 Save my site</button></div>
 </div>
 
@@ -805,14 +808,15 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
                 <!-- 1. BASIC INFORMATION -->
                 <div class="neu-flat bg-white rounded-3xl p-5 border border-gray-150 space-y-3.5 text-xs font-bold text-gray-600">
                     <span class="text-[10px] font-black uppercase tracking-wider text-luxuryGreen block border-b border-gray-100 pb-1.5">1. Basic Information</span>
+                    <p class="text-[10px] font-semibold text-gray-500" style="margin:0">Name, location and contact details come from <b>My Business Site</b> automatically. Choose the property type, then describe this property.</p>
                     
-                    <div class="space-y-1">
+                    <div class="space-y-1" style="display:none">
                         <label class="text-[9px] uppercase tracking-wider text-gray-400">Listing Title *</label>
-                        <input type="text" id="new-prop-name" oninput="updateLiveSlugPreview(this.value)" required placeholder="e.g. Royal Luxury Villa / Skyline Apartment" class="w-full p-3 neu-inset bg-softMint rounded-xl outline-none text-luxuryGreen text-xs font-bold border-none">
+                        <input type="text" id="new-prop-name" oninput="updateLiveSlugPreview(this.value)" placeholder="e.g. Royal Luxury Villa / Skyline Apartment" class="w-full p-3 neu-inset bg-softMint rounded-xl outline-none text-luxuryGreen text-xs font-bold border-none">
                     </div>
 
                     <div class="space-y-1">
-                        <label class="text-[9px] uppercase tracking-wider text-gray-400">Detailed Description *</label>
+                        <label class="text-[9px] uppercase tracking-wider text-gray-400">Detailed Description * (add the keywords guests search on Google)</label>
                         <textarea id="new-prop-desc" required rows="8" maxlength="8000" oninput="autoGrowDesc(this)" placeholder="Describe the ambiance, rooms, views, amenities and neighbourhood — write 300 words or more so guests (and Google) get the full picture..." class="w-full p-3 neu-inset bg-softMint rounded-xl outline-none text-luxuryGreen text-xs font-bold border-none" style="resize:none;overflow:hidden;min-height:190px"></textarea>
                         <p id="desc-word-count" class="text-[11px] font-semibold" style="color:#3F4D4A">0 words · 300+ words recommended</p>
                     </div>
@@ -844,14 +848,14 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
                 </div>
 
                 <!-- 2. LOCATION & SMART MAP PIN -->
-                <div class="neu-flat bg-white rounded-3xl p-5 border border-gray-150 space-y-3.5 text-xs font-bold text-gray-600">
+                <div style="display:none" class="neu-flat bg-white rounded-3xl p-5 border border-gray-150 space-y-3.5 text-xs font-bold text-gray-600">
                     <div class="border-b border-gray-100 pb-1.5">
                         <span class="text-[10px] font-black uppercase tracking-wider text-luxuryGreen">2. Location & Exact Map Pin</span>
                     </div>
 
                     <div class="space-y-1">
                         <label class="text-[9px] uppercase tracking-wider text-gray-400">Full Address * (one line)</label>
-                        <input type="text" id="new-prop-address" required autocomplete="off" oninput="__scheduleAddrDetect()" onblur="__detectAddress()" placeholder="e.g. Sector C, Bahria Town, Lahore, Pakistan" class="w-full p-3 neu-inset bg-softMint rounded-xl outline-none text-luxuryGreen text-xs font-bold border-none">
+                        <input type="text" id="new-prop-address" autocomplete="off" oninput="__scheduleAddrDetect()" onblur="__detectAddress()" placeholder="e.g. Sector C, Bahria Town, Lahore, Pakistan" class="w-full p-3 neu-inset bg-softMint rounded-xl outline-none text-luxuryGreen text-xs font-bold border-none">
                         <p id="addr-detect-note" class="text-[10px] font-semibold text-gray-400">Write everything in one line: street/building, area, city, country (and ZIP if you like). Country, city and town are detected automatically.</p>
                     </div>
                     <input type="hidden" id="new-prop-locality">
@@ -1204,7 +1208,7 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
                 </div>
 
                 <!-- 10. HOUSE RULES -->
-                <div class="neu-flat bg-white rounded-3xl p-5 border border-gray-150 space-y-3 text-xs font-bold text-gray-600">
+                <div style="display:none" class="neu-flat bg-white rounded-3xl p-5 border border-gray-150 space-y-3 text-xs font-bold text-gray-600">
                     <span class="text-[10px] font-black uppercase tracking-wider text-luxuryGreen block border-b border-gray-100 pb-1.5">10. House Rules</span>
                     
                     <div class="space-y-2" id="house-rules-toggles-container">
@@ -1233,7 +1237,7 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
                 </div>
 
                 <!-- 11. HOST CONTACT -->
-                <div class="neu-flat bg-white rounded-3xl p-5 border border-gray-150 space-y-4 text-xs font-bold text-gray-600">
+                <div style="display:none" class="neu-flat bg-white rounded-3xl p-5 border border-gray-150 space-y-4 text-xs font-bold text-gray-600">
                     
                     <!-- 👤 HOST CONTACT SECTION (5 OPTIONS) -->
                     <div class="space-y-3 border-b border-gray-200/80 pb-4">
@@ -1245,15 +1249,15 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                             <div class="space-y-1">
                                 <label class="text-[8px] uppercase tracking-wider text-gray-400 font-bold">Host Name *</label>
-                                <input type="text" id="host-contact-name" placeholder="Full Name" required class="w-full p-2 neu-inset bg-softMint rounded-xl text-[10px] font-bold text-luxuryGreen outline-none border-none">
+                                <input type="text" id="host-contact-name" placeholder="Full Name" class="w-full p-2 neu-inset bg-softMint rounded-xl text-[10px] font-bold text-luxuryGreen outline-none border-none">
                             </div>
                             <div class="space-y-1">
                                 <label class="text-[8px] uppercase tracking-wider text-gray-400 font-bold">Host Email *</label>
-                                <input type="email" id="host-contact-email" placeholder="host@email.com" required class="w-full p-2 neu-inset bg-softMint rounded-xl text-[10px] font-bold text-luxuryGreen outline-none border-none">
+                                <input type="email" id="host-contact-email" placeholder="host@email.com" class="w-full p-2 neu-inset bg-softMint rounded-xl text-[10px] font-bold text-luxuryGreen outline-none border-none">
                             </div>
                             <div class="space-y-1">
                                 <label class="text-[8px] uppercase tracking-wider text-gray-400 font-bold">Phone Number *</label>
-                                <input type="tel" id="host-contact-phone" placeholder="+1 555 123 4567 (with country code)" required class="w-full p-2 neu-inset bg-softMint rounded-xl text-[10px] font-bold text-luxuryGreen outline-none border-none">
+                                <input type="tel" id="host-contact-phone" placeholder="+1 555 123 4567 (with country code)" class="w-full p-2 neu-inset bg-softMint rounded-xl text-[10px] font-bold text-luxuryGreen outline-none border-none">
                             </div>
                         </div>
 
@@ -3462,47 +3466,57 @@ const WORKER="https://likestays-api.waleeddes40.workers.dev";
 const CLOUD="oilefjb4", PRESET="uozpal3u";
 const BASE="likestays.co";
 const $=id=>document.getElementById(id);
-let SITE_CACHE=null, faqs=[];
+let SITE_CACHE=null, faqs=[], cover='';
 let uid=null, user=null, logo='', photos=[], lat=null, lng=null, oldSlug='', slugOk=false, map=null, marker=null, pending=0;
 let parts={locality:'',city:'',country:'',zip:''};
 
 function toast(t){try{showToast(String(t),"✨")}catch(e){alert(t)}}
 function slugify(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,30)}
 
+/* ---------- house rules (tick wise) ---------- */
+const RULE_ALLOW=[['smoking','🚬 Smoking allowed indoors'],['pets','🐾 Pets allowed'],['parties','🎉 Parties / events allowed'],['shoots','📸 Photo shoots allowed']];
+const RULE_LIST=[['id','🪪 Valid ID required at check-in'],['family','👨‍👩‍👧 Families & married couples only'],['visitors','🚫 No outside visitors'],['quiet','🔇 Quiet hours after 10 PM'],['shoes','👟 No outdoor shoes inside'],['advance','💳 Advance payment required']];
+let RT={};
+function paintRules(){const el=$('rules-ticks');if(!el)return;const row=(k,l,g)=>`<label style="display:flex;align-items:center;gap:10px;padding:10px 12px;margin:0 0 6px;border:1px solid var(--bd);border-radius:12px;background:var(--card2);text-transform:none;letter-spacing:0;font-size:13px;color:var(--ink);cursor:pointer"><input type="checkbox" style="width:20px;height:20px;flex:none" ${RT[g+k]?'checked':''} onchange="SITE.tickRule('${g+k}',this.checked)"><span>${l}</span></label>`;el.innerHTML=RULE_ALLOW.map(x=>row(x[0],x[1],'a_')).join('')+RULE_LIST.map(x=>row(x[0],x[1],'r_')).join('')}
+function tickRule(k,v){RT[k]=!!v}
+
+
 firebase.auth().onAuthStateChanged(async u=>{
   if(!u){ return; }
   user=u; uid=u.uid; load();
 });
 
-async function load(){
+async function load(){ paintRules();
   try{
     const s=(await db.ref('hostSites/'+uid).once('value')).val()||{};
     oldSlug=s.slug||'';
     if(!oldSlug){ try{ oldSlug=(await db.ref('hostProfiles/'+uid+'/brandSlug').once('value')).val()||''; }catch(e){} }
     $('f-name').value=s.name||''; $('f-about').value=s.about||'';
-    $('f-phone').value=s.phone||''; $('f-wa').value=s.whatsapp||''; $('f-email').value=s.email||user.email||'';
+    $('f-phone').value=s.phone||''; $('f-wa').value=s.whatsapp||''; $('f-email').value=s.email||user.email||''; $('f-extra').value=s.extraLink||''; const lg0=s.legal||{}; $('f-lg-priv').value=lg0.privacy||''; $('f-lg-terms').value=lg0.terms||'';
     $('f-fb').value=s.facebook||''; $('f-ig').value=s.instagram||'';
     const so=s.social||{}; $('f-tt').value=so.tiktok||''; $('f-x').value=so.x||''; $('f-pin').value=so.pinterest||''; $('f-yt').value=so.youtube||''; $('f-li').value=so.linkedin||''; $('f-tg').value=so.telegram||''; $('f-web').value=so.website||'';
-    const ab=s.aboutPage||{}; $('f-ab-story').value=ab.story||''; $('f-ab-founder').value=ab.founder||''; $('f-ab-since').value=ab.since||''; $('f-ab-why').value=(ab.why||[]).join('\n'); $('f-hours').value=s.hours||'';
-    const po=s.policies||{}; $('f-p-checkin').value=po.checkin||''; $('f-p-cancel').value=po.cancellation||''; $('f-p-rules').value=po.rules||''; $('f-p-extra').value=po.extra||'';
+    const ab=s.aboutPage||{}; $('f-ab-story').value=ab.story||''; $('f-ab-founder').value=ab.founder||''; $('f-ab-why').value=(ab.why||[]).join('\n'); $('f-hours').value=s.hours||'';
+    const po=s.policies||{}; $('f-p-checkin').value=po.checkin||''; $('f-p-cancel').value=po.cancellation||''; RT=Object.assign({},po.ticks||{}); $('f-p-rule-extra').value=po.ruleExtra||''; paintRules(); $('f-p-extra').value=po.extra||'';
     faqs=Array.isArray(s.faq)?s.faq.map(x=>({q:x.q||'',a:x.a||''})):[]; paintFaq();
     SITE_CACHE=s; applyDefaults(); TPL=s.template||'classic'; loadProps();
-    $('f-addr').value=s.address||''; $('f-gmb').value=s.gmbLink||'';
+    $('f-addr').value=s.address||''; $('f-gmb').value=s.gmbLink||''; try{const tl=$('gmb-test');if(/^https?:\/\//i.test(s.gmbLink||'')){tl.style.display='inline-block';tl.href=s.gmbLink}}catch(e){}
     parts={locality:s.locality||'',city:s.city||'',country:s.country||'',zip:s.zip||''};
-    logo=s.logo||''; photos=Array.isArray(s.photos)?s.photos:[];
+    logo=s.logo||''; cover=s.cover||''; photos=Array.isArray(s.photos)?s.photos:[];
     lat=s.lat!=null?+s.lat:null; lng=s.lng!=null?+s.lng:null;
     $('f-slug').value=oldSlug; if(oldSlug){slugOk=true;}
-    paintLogo(); paintGal(); paintLive(); initMap(); paint();
+    paintLogo(); paintCover(); paintGal(); paintLive(); initMap(); paint();
   }catch(e){ toast('Could not load: '+(e.message||e)); initMap(); }
 }
 
 /* ---------- images ---------- */
 function resizeToBlob(file,max,q){return new Promise((res,rej)=>{const img=new Image();const url=URL.createObjectURL(file);img.onload=()=>{let w=img.width,h=img.height,k=Math.min(1,max/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k);const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);URL.revokeObjectURL(url);c.toBlob(b=>b?res(b):rej(new Error('resize')),'image/jpeg',q)};img.onerror=()=>rej(new Error('Not an image'));img.src=url})}
 async function cdn(file,max){const b=await resizeToBlob(file,max,.85);const fd=new FormData();fd.append('file',b,'img.jpg');fd.append('upload_preset',PRESET);const r=await fetch(`https://api.cloudinary.com/v1_1/${CLOUD}/image/upload`,{method:'POST',body:fd});if(!r.ok)throw new Error('Upload failed');const j=await r.json();if(!j.secure_url)throw new Error('No URL');return j.secure_url}
+async function uploadCover(inp){const f=inp.files[0];inp.value='';if(!f)return;pending++;toast('Uploading cover…');try{cover=await cdn(f,1800);paintCover();paint();toast('Cover added')}catch(e){toast('❌ '+e.message)}pending--}
+function paintCover(){const b=$('cover-box'),h=$('cover-hint');if(!b)return;b.style.backgroundImage=cover?`url(${cover})`:'';b.style.borderStyle=cover?'solid':'dashed';if(h)h.textContent=cover?'📷 Change cover':'📷 Tap here to add your cover photo'}
 async function uploadLogo(inp){const f=inp.files[0];inp.value='';if(!f)return;pending++;toast('Uploading logo…');try{logo=await cdn(f,600);paintLogo();paint();toast('Logo added')}catch(e){toast('❌ '+e.message)}pending--}
 async function uploadPhotos(inp){const fs=[...inp.files].slice(0,8-photos.length);inp.value='';if(!fs.length)return;pending+=fs.length;toast('Uploading '+fs.length+' photo(s)…');for(const f of fs){try{photos.push(await cdn(f,1600));paintGal();paint()}catch(e){toast('❌ '+e.message)}pending--}}
 function paintLogo(){$('logo-box').innerHTML=logo?`<img src="${logo}" alt="logo">`:'<span>Tap to add logo</span>'}
-function paintGal(){let h=photos.map((p,i)=>`<div class="ph"><img src="${p}" alt=""><button type="button" onclick="SITE.rmPhoto(${i})">×</button>${i==0?'<span class="cv">Cover</span>':''}</div>`).join('');if(photos.length<8)h+='<div class="ph add" onclick="document.getElementById(\'ph-in\').click()">＋</div>';$('gal').innerHTML=h}
+function paintGal(){if(!$('gal'))return;let h=photos.map((p,i)=>`<div class="ph"><img src="${p}" alt=""><button type="button" onclick="SITE.rmPhoto(${i})">×</button>${i==0?'<span class="cv">Cover</span>':''}</div>`).join('');if(photos.length<8)h+='<div class="ph add" onclick="document.getElementById(\'ph-in\').click()">＋</div>';$('gal').innerHTML=h}
 function rmPhoto(i){photos.splice(i,1);paintGal();paint()}
 
 /* ---------- address ---------- */
@@ -3535,18 +3549,19 @@ function initMap(){
   marker.on('dragend',()=>{const p=marker.getLatLng();setPin(p.lat,p.lng,null,false)});
   coords();
 }
-function setPin(a,b,z,move){lat=+a;lng=+b;if(map){marker.setLatLng([lat,lng]);marker.setOpacity(1);if(move||z)map.setView([lat,lng],z||16)}coords()}
+function setPin(a,b,z,move){lat=+a;lng=+b;if(!map)initMap();if(map){map.invalidateSize();marker.setLatLng([lat,lng]);marker.setOpacity(1);if(move||z)map.setView([lat,lng],z||16)}coords()}
 function coords(){$('coords').textContent=lat!=null?`Pin: ${lat.toFixed(5)}, ${lng.toFixed(5)} — drag to adjust`:'Drag the pin to the exact spot if needed.'}
 
 /* ---------- google link ---------- */
 let gT=null;function gmbTyped(){clearTimeout(gT);gT=setTimeout(resolveGmb,900)}
 function localCoords(s){try{s=decodeURIComponent(s)}catch(e){}const m=s.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)||s.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/)||s.match(/[?&](?:q|ll|query|destination|center)=(-?\d+\.\d+)[,+ ](-?\d+\.\d+)/);return m?{lat:+m[1],lng:+m[2]}:null}
 async function resolveGmb(){
-  const v=$('f-gmb').value.trim(); if(!/^https?:\/\//i.test(v))return;
+  const v=$('f-gmb').value.trim(); const tl=$('gmb-test'); if(tl){tl.style.display=/^https?:\/\//i.test(v)?'inline-block':'none';tl.href=v}
+  if(!/^https?:\/\//i.test(v))return;
   const n=$('site-gmb-note');const say=(t,c)=>{n.textContent=t;n.className='note '+c};
   say('Reading the link…','gr');
   let r=localCoords(v);
-  if(!r){try{const j=await (await fetch(`${WORKER}/api/resolve-map?url=${encodeURIComponent(v)}`)).json();if(j&&j.ok)r={lat:j.lat,lng:j.lng,name:j.name};else{say((j&&j.error)||'Could not read this link','bad');return}}catch(e){say('Network problem — try again','bad');return}}
+  if(!r){try{const j=await (await fetch(`${WORKER}/api/resolve-map?url=${encodeURIComponent(v)}`)).json();if(j&&j.ok)r={lat:j.lat,lng:j.lng,name:j.name};else{say('Link saved ✓ (could not read the pin from it — drag the pin below)','gr');return}}catch(e){say('Link saved ✓ (could not read the pin now — drag the pin below)','gr');return}}
   setPin(r.lat,r.lng,16,true);
   say('✅ Location set from the link'+(r.name?' — '+r.name:''),'ok');
   if(r.name&&!$('f-name').value.trim()){$('f-name').value=r.name;paint()}
@@ -3570,6 +3585,7 @@ function openLink(){const u=linkUrl();if(!u||!oldSlug){toast('Save first, then o
 /* ---------- preview ---------- */
 let tplT=null;
 function paint(){clearTimeout(tplT);tplT=setTimeout(renderTpl,150)}
+
 
 
 /* ---------- FAQ ---------- */
@@ -3596,30 +3612,39 @@ function applyDefaults(){
 }
 
 
-/* ---------- website designs (5 layouts) ---------- */
+/* ---------- website designs (5 layouts, each with its own colours + font) ---------- */
 let TPL='classic', myProps=[];
-const TPLS=[['classic','Classic','Cover photo, round logo, buttons, property grid'],['hero','Full-screen hero','Big cover photo with your name on it'],['minimal','Clean & simple','White page, centered logo, simple list'],['bar','Business card','Header bar, info chips, 2-column cards'],['map','Map first','Location map on top, properties scroll sideways']];
+const THEMES={
+ classic:{n:'Classic',d:'Fresh green · cover photo & property grid',pg:'#E6EEEC',card:'#DCE5E3',card2:'#EEF3F2',bd:'#C5D2CF',ink:'#0B0F0E',mut:'#3F4D4A',acc:'#2E6F65',on:'#fff',font:"'Inter',system-ui,sans-serif"},
+ hero:{n:'Luxury hero',d:'Dark & gold · full-screen photo',pg:'#12161A',card:'#1B2127',card2:'#1B2127',bd:'#2D353D',ink:'#F4EFE4',mut:'#B9B1A0',acc:'#D4AF37',on:'#14110A',font:"'Playfair Display',Georgia,serif"},
+ minimal:{n:'Clean & simple',d:'White, black & minimal · list view',pg:'#FFFFFF',card:'#F3F3F3',card2:'#FAFAFA',bd:'#E4E4E4',ink:'#111111',mut:'#555555',acc:'#111111',on:'#fff',font:"'DM Sans',system-ui,sans-serif"},
+ bar:{n:'Business card',d:'Navy blue · header bar & info chips',pg:'#EAF0F8',card:'#DCE6F3',card2:'#FFFFFF',bd:'#C6D4E8',ink:'#0F1B2D',mut:'#41536E',acc:'#1F4E9C',on:'#fff',font:"'Poppins',system-ui,sans-serif"},
+ map:{n:'Map first',d:'Warm sand & orange · location on top',pg:'#F6EFE4',card:'#EADFCB',card2:'#FFFBF4',bd:'#E3D5BF',ink:'#2B1D10',mut:'#6B5640',acc:'#C4571F',on:'#fff',font:"'Nunito',system-ui,sans-serif"}
+};
+function themeCss(k){const t=THEMES[k];return `--pg:${t.pg};--card:${t.card};--card2:${t.card2};--bd:${t.bd};--ink:${t.ink};--mut:${t.mut};--acc:${t.acc};--on:${t.on};font-family:${t.font};background:var(--pg);color:var(--ink)`}
 async function loadProps(){try{const v=(await db.ref('properties').orderByChild('hostUid').equalTo(uid).once('value')).val()||{};myProps=Object.values(v).slice(0,4).map(p=>({n:p.name||'Property',c:p.category||'',i:(p.photos&&p.photos[0])||p.image||'',p:p.dailyPrice||p.price||'',cur:p.currencySymbol||''}))}catch(e){myProps=[]}renderTpl()}
 function tplData(){
   const nm=$('f-name').value.trim()||'Your business name', ad=$('f-addr').value.trim()||'Your full address', ph=$('f-phone').value.trim()||'+92 300 0000000';
   let ps=myProps.length?myProps:[{n:'1 Bedroom Apartment',c:'',i:'',p:'',cur:''},{n:'2 Bedroom Apartment',c:'',i:'',p:'',cur:''},{n:'Studio Apartment',c:'',i:'',p:'',cur:''}];
-  return {nm,ad,ph,cover:photos[0]||'',logo,about:$('f-about').value.trim(),ps:ps.slice(0,3),lat,lng};
+  return {nm,ad,ph,cover:cover||photos[0]||'',logo,ps:ps.slice(0,3),lat,lng};
 }
-const G='linear-gradient(135deg,#2E6F65,#6fa79d)';
-function lg(d,sz,ring){return `<div style="width:${sz}px;height:${sz}px;border-radius:50%;flex:none;border:${ring?3:0}px solid #fff;background:${d.logo?`url(${d.logo}) center/cover`:'#fff'};display:grid;place-items:center;font-weight:900;color:#2E6F65;font-size:${Math.round(sz/3)}px;overflow:hidden">${d.logo?'':esc((d.nm[0]||'L').toUpperCase())}</div>`}
+const bg2=u=>u?`url(${u}) center/cover`:'linear-gradient(135deg,var(--acc),var(--card))';
+function lg(d,sz,ring){return `<div style="width:${sz}px;height:${sz}px;border-radius:50%;flex:none;border:${ring?3:0}px solid var(--pg);background:${d.logo?`url(${d.logo}) center/cover`:'var(--card2)'};display:grid;place-items:center;font-weight:900;color:var(--acc);font-size:${Math.round(sz/3)}px;overflow:hidden">${d.logo?'':esc((d.nm[0]||'L').toUpperCase())}</div>`}
 function bts(){return `<div style="display:flex;gap:8px;margin-top:10px"><span style="flex:1;text-align:center;padding:8px;border-radius:10px;background:#25D366;color:#fff;font-weight:800;font-size:12px">WhatsApp</span><span style="flex:1;text-align:center;padding:8px;border-radius:10px;background:#34C759;color:#fff;font-weight:800;font-size:12px">Call</span></div>`}
-function pc(p,h){return `<div style="border:1px solid #C5D2CF;border-radius:12px;overflow:hidden;background:#fff"><div style="height:${h||70}px;background:${p.i?`url(${p.i}) center/cover`:'#DCE5E3'}"></div><div style="padding:6px 8px"><b style="font-size:11px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p.n)}</b><small style="font-size:10px;color:#3F4D4A">${esc(p.c||'')} ${p.p?esc(p.cur)+esc(p.p)+' /day':''}</small></div></div>`}
-function mapBox(d,h){return `<div style="height:${h}px;border-radius:12px;background:#E9E3D3 url(${d.lat!=null?`https://api.maptiler.com/maps/streets-v2/15/${Math.floor((d.lng+180)/360*32768)}/${(function(){const s=Math.sin(d.lat*Math.PI/180);return Math.floor((.5-Math.log((1+s)/(1-s))/(4*Math.PI))*32768)})()}.png?key=MOxpRpKBHrWYcJ4BVchk`:''}) center/cover;display:grid;place-items:center;font-size:26px">📍</div>`}
+function pc(p,h){return `<div style="border:1px solid var(--bd);border-radius:12px;overflow:hidden;background:var(--card2)"><div style="height:${h||70}px;background:${p.i?`url(${p.i}) center/cover`:'var(--card)'}"></div><div style="padding:6px 8px"><b style="font-size:11px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p.n)}</b><small style="font-size:10px;color:var(--mut)">${esc(p.c||'')} ${p.p?esc(p.cur)+esc(p.p)+' /day':''}</small></div></div>`}
+function mapBox(d,h){let u='';if(d.lat!=null){const sn=Math.sin(d.lat*Math.PI/180);u=`https://api.maptiler.com/maps/streets-v2/15/${Math.floor((d.lng+180)/360*32768)}/${Math.floor((.5-Math.log((1+sn)/(1-sn))/(4*Math.PI))*32768)}.png?key=MOxpRpKBHrWYcJ4BVchk`}return `<div style="height:${h}px;border-radius:12px;background:#E9E3D3 ${u?`url(${u}) center/cover`:''};display:grid;place-items:center;font-size:26px">📍</div>`}
 const TV={
- classic:d=>`<div style="background:#EEF3F2"><div style="height:90px;background:${d.cover?`url(${d.cover}) center/cover`:G}"></div><div style="padding:0 12px 12px;margin-top:-30px">${lg(d,60,1)}<b style="display:block;font-size:15px;margin-top:6px">${esc(d.nm)}</b><span style="font-size:11px;color:#3F4D4A;display:block">${esc(d.ad)}</span><span style="font-size:11px;color:#3F4D4A">${esc(d.ph)}</span>${bts()}<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">${d.ps.slice(0,2).map(p=>pc(p)).join('')}</div></div></div>`,
- hero:d=>`<div style="position:relative;height:150px;background:${d.cover?`url(${d.cover}) center/cover`:G}"><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.7))"></div><div style="position:absolute;left:12px;right:12px;bottom:12px;color:#fff;display:flex;gap:10px;align-items:flex-end">${lg(d,48,1)}<div style="min-width:0"><b style="font-size:15px;display:block">${esc(d.nm)}</b><span style="font-size:11px;opacity:.9;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(d.ad)}</span></div></div></div><div style="padding:10px 12px;background:#fff"><div style="display:flex;gap:8px"><span style="flex:1;text-align:center;padding:8px;border-radius:10px;background:#25D366;color:#fff;font-weight:800;font-size:12px">WhatsApp</span><span style="flex:1;text-align:center;padding:8px;border-radius:10px;background:#34C759;color:#fff;font-weight:800;font-size:12px">Call</span></div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:10px">${d.ps.map(p=>pc(p,50)).join('')}</div></div>`,
- minimal:d=>`<div style="background:#fff;padding:16px 12px;text-align:center">${lg(d,56,0).replace('flex:none','flex:none;margin:0 auto')}<b style="display:block;font-size:16px;margin-top:8px">${esc(d.nm)}</b><span style="font-size:11px;color:#3F4D4A;display:block;margin-top:2px">${esc(d.ad)}</span><span style="font-size:11px;color:#3F4D4A;display:block">${esc(d.ph)}</span>${bts()}<div style="margin-top:12px;text-align:left;border-top:1px solid #C5D2CF">${d.ps.map(p=>`<div style="display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #C5D2CF"><div style="width:38px;height:38px;border-radius:8px;flex:none;background:${p.i?`url(${p.i}) center/cover`:'#DCE5E3'}"></div><b style="font-size:12px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p.n)}</b><span style="font-size:11px;color:#2E6F65;font-weight:800">${p.p?esc(p.cur)+esc(p.p):'→'}</span></div>`).join('')}</div></div>`,
- bar:d=>`<div style="background:#EEF3F2"><div style="background:#2E6F65;color:#fff;padding:10px 12px;display:flex;align-items:center;gap:10px">${lg(d,36,0)}<b style="font-size:14px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(d.nm)}</b><span style="font-size:11px;font-weight:800;background:rgba(255,255,255,.2);padding:5px 9px;border-radius:99px">📞 Call</span></div><div style="padding:10px 12px"><div style="display:flex;gap:6px;flex-wrap:wrap"><span style="font-size:10px;background:#fff;border:1px solid #C5D2CF;border-radius:99px;padding:4px 8px">📍 ${esc(d.ad.slice(0,34))}</span><span style="font-size:10px;background:#fff;border:1px solid #C5D2CF;border-radius:99px;padding:4px 8px">📞 ${esc(d.ph)}</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">${d.ps.map(p=>pc(p,60)).join('')}</div></div></div>`,
- map:d=>`<div style="background:#EEF3F2;padding:10px 12px 12px">${mapBox(d,100)}<div style="display:flex;gap:10px;align-items:center;margin-top:10px">${lg(d,44,0)}<div style="min-width:0"><b style="font-size:14px;display:block">${esc(d.nm)}</b><span style="font-size:11px;color:#3F4D4A;display:block">${esc(d.ad)}</span></div></div>${bts()}<div style="display:flex;gap:8px;margin-top:10px;overflow:hidden">${d.ps.map(p=>`<div style="flex:none;width:108px">${pc(p,56)}</div>`).join('')}</div></div>`
+ classic:d=>`<div><div style="height:90px;background:${bg2(d.cover)}"></div><div style="padding:0 12px 12px;margin-top:-30px">${lg(d,60,1)}<b style="display:block;font-size:15px;margin-top:6px">${esc(d.nm)}</b><span style="font-size:11px;color:var(--mut);display:block">${esc(d.ad)}</span>${bts()}<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">${d.ps.slice(0,2).map(p=>pc(p)).join('')}</div></div></div>`,
+ hero:d=>`<div style="position:relative;height:170px;background:${bg2(d.cover)}"><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.8))"></div><div style="position:absolute;left:12px;right:12px;bottom:12px;color:#fff;display:flex;gap:10px;align-items:flex-end">${lg(d,50,1)}<div style="min-width:0"><b style="font-size:17px;display:block;letter-spacing:.3px">${esc(d.nm)}</b><span style="font-size:11px;opacity:.9;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(d.ad)}</span></div></div></div><div style="padding:10px 12px"><div style="display:flex;gap:8px"><span style="flex:1;text-align:center;padding:8px;border-radius:10px;background:var(--acc);color:var(--on);font-weight:800;font-size:12px">WhatsApp</span><span style="flex:1;text-align:center;padding:8px;border-radius:10px;border:1px solid var(--acc);color:var(--acc);font-weight:800;font-size:12px">Call</span></div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:10px">${d.ps.map(p=>pc(p,50)).join('')}</div></div>`,
+ minimal:d=>`<div style="padding:18px 12px;text-align:center"><div style="display:flex;justify-content:center">${lg(d,56,0)}</div><b style="display:block;font-size:17px;margin-top:8px">${esc(d.nm)}</b><span style="font-size:11px;color:var(--mut);display:block;margin-top:2px">${esc(d.ad)}</span>${bts()}<div style="margin-top:12px;text-align:left;border-top:1px solid var(--bd)">${d.ps.map(p=>`<div style="display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd)"><div style="width:38px;height:38px;border-radius:8px;flex:none;background:${p.i?`url(${p.i}) center/cover`:'var(--card)'}"></div><b style="font-size:12px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p.n)}</b><span style="font-size:11px;font-weight:800">${p.p?esc(p.cur)+esc(p.p):'→'}</span></div>`).join('')}</div></div>`,
+ bar:d=>`<div><div style="background:var(--acc);color:var(--on);padding:10px 12px;display:flex;align-items:center;gap:10px">${lg(d,36,0)}<b style="font-size:14px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(d.nm)}</b><span style="font-size:11px;font-weight:800;background:rgba(255,255,255,.22);padding:5px 9px;border-radius:99px">📞 Call</span></div><div style="padding:10px 12px"><div style="display:flex;gap:6px;flex-wrap:wrap"><span style="font-size:10px;background:var(--card2);border:1px solid var(--bd);border-radius:99px;padding:4px 8px">📍 ${esc(d.ad.slice(0,34))}</span><span style="font-size:10px;background:var(--card2);border:1px solid var(--bd);border-radius:99px;padding:4px 8px">📞 ${esc(d.ph)}</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">${d.ps.map(p=>pc(p,60)).join('')}</div></div></div>`,
+ map:d=>`<div style="padding:10px 12px 12px">${mapBox(d,100)}<div style="display:flex;gap:10px;align-items:center;margin-top:10px">${lg(d,44,0)}<div style="min-width:0"><b style="font-size:14px;display:block">${esc(d.nm)}</b><span style="font-size:11px;color:var(--mut);display:block">${esc(d.ad)}</span></div></div>${bts()}<div style="display:flex;gap:8px;margin-top:10px;overflow:hidden">${d.ps.map(p=>`<div style="flex:none;width:108px">${pc(p,56)}</div>`).join('')}</div></div>`
 };
 function renderTpl(){
-  const box=$('tpl-list'); if(!box) return; const d=tplData();
-  box.innerHTML=TPLS.map(t=>`<div onclick="SITE.pickTpl('${t[0]}')" style="cursor:pointer;margin-bottom:14px;border-radius:18px;padding:8px;border:${TPL===t[0]?'3px solid #2E6F65':'1px solid #C5D2CF'};background:${TPL===t[0]?'#EEF3F2':'#fff'}"><div style="display:flex;justify-content:space-between;align-items:center;padding:2px 4px 8px"><div><b style="font-size:14px">${t[1]}</b><div class="hint" style="margin:0">${t[2]}</div></div><span style="font-size:11px;font-weight:900;padding:4px 10px;border-radius:99px;${TPL===t[0]?'background:#2E6F65;color:#fff':'background:#EEF3F2;color:#3F4D4A;border:1px solid #C5D2CF'}">${TPL===t[0]?'✓ Selected':'Select'}</span></div><div style="border-radius:12px;overflow:hidden;border:1px solid #C5D2CF;pointer-events:none">${TV[t[0]](d)}</div></div>`).join('');
+  const box=$('tpl-list'); if(!box) return; const d=tplData(); const keep=box.scrollLeft;
+  const keys=Object.keys(THEMES);
+  box.innerHTML=`<div id="tpl-track" style="display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:2px 2px 10px;scrollbar-width:none">`+keys.map((k,ix)=>{const t=THEMES[k],sel=TPL===k;return `<div data-k="${k}" onclick="SITE.pickTpl('${k}')" style="flex:0 0 82%;max-width:340px;scroll-snap-align:center;cursor:pointer;border-radius:18px;padding:8px;border:${sel?'3px solid #2E6F65':'1px solid #C5D2CF'};background:#fff"><div style="display:flex;justify-content:space-between;align-items:center;padding:2px 4px 8px"><div><b style="font-size:14px">${ix+1}. ${t.n}</b><div class="hint" style="margin:0">${t.d}</div></div><span style="font-size:11px;font-weight:900;padding:4px 10px;border-radius:99px;white-space:nowrap;${sel?'background:#2E6F65;color:#fff':'background:#EEF3F2;color:#3F4D4A;border:1px solid #C5D2CF'}">${sel?'✓ Selected':'Select'}</span></div><div style="border-radius:12px;overflow:hidden;border:1px solid ${t.bd};pointer-events:none;${themeCss(k)}">${TV[k](d)}</div></div>`}).join('')+`</div><p class="hint" style="text-align:center">← Swipe left / right to see all 5 designs →</p>`;
+  const tr=$('tpl-track'); if(tr){ if(!renderTpl.once){renderTpl.once=1;const el=tr.querySelector(`[data-k="${TPL}"]`);if(el)tr.scrollLeft=el.offsetLeft-tr.offsetLeft-20}else tr.scrollLeft=renderTpl.sl||0; tr.onscroll=()=>{renderTpl.sl=tr.scrollLeft} }
 }
 function pickTpl(k){TPL=k;renderTpl()}
 
@@ -3638,13 +3663,13 @@ async function saveAll(){
     const o=(await db.ref('brandSlugRegistry/'+slug).once('value')).val();
     if(o&&o!==uid){slugOk=false;toast('❌ This link is taken — choose another');btn.disabled=false;btn.textContent='💾 Save my site';return}
     const wa=$('f-wa').value.trim();
-    const site={name,about:$('f-about').value.trim(),logo:logo||'',photos:photos.slice(0,8),phone,whatsapp:wa||phone,email:$('f-email').value.trim(),facebook:$('f-fb').value.trim(),instagram:$('f-ig').value.trim(),
+    const site={name,about:$('f-about').value.trim(),logo:logo||'',cover:cover||'',extraLink:$('f-extra').value.trim(),legal:{privacy:$('f-lg-priv').value.trim(),terms:$('f-lg-terms').value.trim()},photos:photos.slice(0,8),phone,whatsapp:wa||phone,email:$('f-email').value.trim(),facebook:$('f-fb').value.trim(),instagram:$('f-ig').value.trim(),
       address:addr,locality:parts.locality||'',city:parts.city||'',country:parts.country||'',zip:parts.zip||'',gmbLink:$('f-gmb').value.trim(),
       lat:lat,lng:lng,slug,ownerUid:uid,updatedAt:new Date().toISOString(),
       social:{tiktok:$('f-tt').value.trim(),x:$('f-x').value.trim(),pinterest:$('f-pin').value.trim(),youtube:$('f-yt').value.trim(),linkedin:$('f-li').value.trim(),telegram:$('f-tg').value.trim(),website:$('f-web').value.trim()},
-      aboutPage:{story:$('f-ab-story').value.trim(),founder:$('f-ab-founder').value.trim(),since:$('f-ab-since').value.trim(),why:$('f-ab-why').value.split('\n').map(x=>x.trim()).filter(Boolean)},
+      aboutPage:{story:$('f-ab-story').value.trim(),founder:$('f-ab-founder').value.trim(),why:$('f-ab-why').value.split('\n').map(x=>x.trim()).filter(Boolean)},
       hours:$('f-hours').value.trim(), template:TPL,
-      policies:{checkin:$('f-p-checkin').value.trim(),cancellation:$('f-p-cancel').value.trim(),rules:$('f-p-rules').value.trim(),extra:$('f-p-extra').value.trim()},
+      policies:{checkin:$('f-p-checkin').value.trim(),cancellation:$('f-p-cancel').value.trim(),ticks:RT,ruleExtra:$('f-p-rule-extra').value.trim(),extra:$('f-p-extra').value.trim()},
       faq:faqs.filter(x=>x.q.trim()&&x.a.trim()).map(x=>({q:x.q.trim(),a:x.a.trim()}))};
     SITE_CACHE=site;
     const up={};
@@ -3667,7 +3692,31 @@ async function saveAll(){
   btn.disabled=false;btn.textContent='💾 Save my site';
 }
 
- window.SITE={pickTpl,paint,uploadLogo,uploadPhotos,rmPhoto,addrTyped,detectAddr,gmbTyped,resolveGmb,slugTyped,copyLink,openLink,saveAll,addFaq,rmFaq,faqEdit,reload:function(){try{if(map)map.invalidateSize()}catch(e){}},apply:applyDefaults,get cache(){return SITE_CACHE}};
+ window.SITE={tickRule,pickTpl,uploadCover,paint,uploadLogo,uploadPhotos,rmPhoto,addrTyped,detectAddr,gmbTyped,resolveGmb,slugTyped,copyLink,openLink,saveAll,addFaq,rmFaq,faqEdit,reload:function(){try{if(map)map.invalidateSize()}catch(e){}},apply:applyDefaults,get cache(){return SITE_CACHE}};
+})();
+</script>
+<script>
+(function(){
+  const orig=window.saveAndPublishListing; if(!orig) return;
+  window.saveAndPublishListing=function(ev){
+    try{
+      const S=window.SITE&&window.SITE.cache; const g=id=>document.getElementById(id);
+      const editing=new URLSearchParams(location.search).get('editId');
+      if(!editing){
+        if(!S||!S.name||!S.phone||!S.address){ev.preventDefault();showToast('Please complete and save My Business Site first (name, phone, address).','⚠️');return false}
+        window.SITE.apply();
+        if(!g('new-prop-city').value) g('new-prop-city').value=(S.city||(String(S.address).split(',').map(x=>x.trim()).filter(Boolean).slice(-2)[0])||'City');
+        const cat=(g('new-prop-cat-val')&&g('new-prop-cat-val').value)||'Apartment';
+        g('new-prop-name').value=S.name+' – '+cat;
+        const t=(S.policies&&S.policies.ticks)||{}; const setc=(id,v)=>{const e=g(id);if(e)e.checked=!!v};
+        setc('rule-smoking',t.a_smoking);setc('rule-pets',t.a_pets);setc('rule-parties',t.a_parties);setc('rule-shoots',t.a_shoots);
+        const lab={r_id:'Valid ID required at check-in',r_family:'Families & married couples only',r_visitors:'No outside visitors',r_quiet:'Quiet hours after 10 PM',r_shoes:'No outdoor shoes inside',r_advance:'Advance payment required'};
+        const custom=Object.keys(lab).filter(k=>t[k]).map(k=>lab[k]); if(S.policies&&S.policies.ruleExtra)custom.push(S.policies.ruleExtra);
+        const hr=g('new-prop-house-rules'); if(hr)hr.value=custom.join('. ');
+      } else if(g('new-prop-name') && !g('new-prop-name').value.trim() && S){ g('new-prop-name').value=S.name }
+    }catch(e){console.warn(e)}
+    return orig.call(this,ev);
+  };
 })();
 </script>
     <script>
