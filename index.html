@@ -2,7 +2,7 @@
 <html lang="en" id="html-root" data-theme="light">
 <head><meta name="color-scheme" content="light"><meta name="theme-color" content="#E6EEEC"><style id="ls-noflash">html,body{background:#E6EEEC;color-scheme:light}</style><meta name="google-site-verification" content="9khMiJm731y84M9eqREvWo3_8LZt4DsthqbUa2KbAec" /><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><script src="no-sound.js"></script><meta name="description" content="Find and book apartments, villas and hotel stays directly with local hosts, starting in Lahore. See photos and full prices, then book in a minute."><meta property="og:type" content="website"><meta property="og:site_name" content="LikeStays"><meta property="og:title" content="Like Stays | Explore Luxury Stays &amp; Villas"><meta property="og:description" content="Find and book apartments, villas and hotel stays directly with local hosts, starting in Lahore. See photos and full prices, then book in a minute."><meta property="og:image" content="https://likestays.co/og-default.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://likestays.co/og-default.png"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "LikeStays", "url": "https://likestays.co/", "logo": "https://likestays.co/icon-512.png"}, {"@type": "WebSite", "name": "LikeStays", "url": "https://likestays.co/"}]}</script>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
     <meta name="theme-color" content="#E6EEEC">
     <title>Like Stays | Explore Luxury Stays & Villas</title>
     <!-- Tailwind CSS CDN -->
@@ -225,6 +225,11 @@
   .cd-track img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:center;display:block}
   .cd-fav{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;background:#fff;color:#0f172a;border:0;display:grid;place-items:center;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.15);z-index:6}
   .cd-fav.on svg{fill:var(--pri);stroke:var(--pri)}
+  .cd-share{position:absolute;top:10px;right:52px;width:34px;height:34px;border-radius:50%;background:#fff;color:#0f172a;border:0;display:grid;place-items:center;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.18);z-index:3}
+  .cd-share:active{transform:scale(.92)}
+  html[data-theme=light] .cd-share{background:#DCE5E3!important;color:#0B0F0E!important;box-shadow:0 1px 6px rgba(0,0,0,.08)!important}
+  #ls-copy-toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#0B0F0E;color:#fff;font:700 13px Inter,sans-serif;padding:10px 18px;border-radius:999px;z-index:99999;opacity:0;pointer-events:none;transition:opacity .2s}
+  #ls-copy-toast.on{opacity:1}
   .cd-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:rgba(0,0,0,.45);backdrop-filter:blur(4px);border:2px solid rgba(255,255,255,.85);display:grid;place-items:center;cursor:pointer;padding:0;z-index:6}
   .cd-dots{position:absolute;bottom:10px;right:12px;display:flex;gap:5px;pointer-events:none;z-index:6}
   .cd-dots span{display:block;width:6px;height:6px;border-radius:50%}
@@ -565,6 +570,53 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
 html[data-theme=dark] .portal-name{color:#F3F4F6}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style id="sd-compact-css">
+#sd-drawer{display:flex;flex-direction:column;gap:8px}
+#sd-drawer .sd-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:2px}
+#sd-drawer .drawer-title{font-size:17px}
+#sd-drawer .sd-dest{position:relative}
+#sd-drawer .sd-pin{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:14px;pointer-events:none}
+#sd-drawer .sd-dest-in{width:100%;box-sizing:border-box;padding:11px 12px 11px 36px;border-radius:12px;border:1px solid #C5D2CF;background:#EEF3F2;color:#0B0F0E;font:600 14px 'Plus Jakarta Sans',sans-serif;outline:none}
+#sd-drawer .sd-go{display:flex;gap:8px;align-items:center}
+#sd-drawer .sd-go-btn{flex:1;padding:11px;border-radius:12px;border:0;background:#2E6F65;color:#fff;font:700 14px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+#sd-drawer .sd-clear{padding:10px 12px;border:0;background:none;color:#3F4D4A;font:700 13px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+#sd-drawer .sd-box{padding:7px 9px;border-radius:12px}
+#sd-drawer .sd-head{margin-bottom:3px}
+#sd-drawer .sd-month{margin-bottom:2px}
+#sd-drawer .sd-arrow{width:24px;height:24px;font-size:10px}
+#sd-drawer .sd-mid #home-cal-subtext{font-size:9px}
+#sd-drawer #sd-cal #home-calendar-days-container{gap:2px!important}
+#sd-drawer #sd-cal #home-calendar-days-container button{padding:3px 0!important;font-size:11.5px!important;border-radius:7px!important}
+#sd-drawer .sd-foot{margin-top:3px;font-size:10px}
+#sd-drawer .sd-guests{display:flex;align-items:center;justify-content:space-between}
+#sd-drawer .sd-g-l{display:flex;flex-direction:column}
+#sd-drawer .sd-stepper{gap:12px}
+#sd-drawer .sd-step{width:28px;height:28px;font-size:16px;border-radius:8px}
+#sd-drawer #modal-guests-num{font-size:16px;font-weight:700;min-width:18px;text-align:center}
+</style>
+<style id="cd2-css">
+.cd2-loc{display:flex;gap:6px;align-items:flex-start;margin:4px 0 0;font-size:13px;line-height:1.4;color:var(--ink,#0B0F0E)}
+.cd2-loc svg{flex:none;margin-top:2px;color:var(--acc,#2E6F65)}
+.cd2-line{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0 0}
+.cd2-cat{font-size:13px;font-weight:700;color:var(--mut,#3F4D4A);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cd2-line .cd-meta{display:flex;gap:12px;margin:0;flex:none;font-size:14px;font-weight:600;color:var(--ink,#0B0F0E)}
+.cd2-line .cd-meta span{display:flex;align-items:center;gap:4px}
+.cd2-line .cd-meta svg{width:16px;height:16px}
+.cd2-am{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:9px}
+.cd2-amc{background:var(--card2,#EEF3F2);border:1px solid var(--bd,#C5D2CF);border-radius:10px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;text-align:center;font-size:10px;font-weight:600;line-height:1.15;color:var(--ink,#0B0F0E)}
+.cd2-amc svg{color:var(--ink,#0B0F0E)}
+.cd2-amc span{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cd2-act{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-top:10px;padding-right:12px}
+.cd2-col{display:flex;flex-direction:column;gap:10px}
+.cd2-b{position:relative;overflow:hidden;width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff!important;text-decoration:none}
+.cd2-map{background:#0B0F0E}
+.cd2-wa{background:linear-gradient(135deg,#1EBE57,#25D366);animation:cd2PW 2s infinite}
+.cd2-call{background:linear-gradient(135deg,#2DB84F,#34C759);animation:cd2PC 2s infinite}
+.cd2-wa::after,.cd2-call::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:cd2Sh 2.4s infinite}
+@keyframes cd2Sh{0%{left:-80%}55%,100%{left:140%}}
+@keyframes cd2PW{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}70%,100%{box-shadow:0 0 0 11px rgba(37,211,102,0)}}
+@keyframes cd2PC{0%{box-shadow:0 0 0 0 rgba(52,199,89,.6)}70%,100%{box-shadow:0 0 0 11px rgba(52,199,89,0)}}
+</style>
 </head>
 <body class="no-scrollbar text-gray-800" style="background:#fff">
 
@@ -652,28 +704,27 @@ html[data-theme=dark] .portal-name{color:#F3F4F6}
     <!-- 🌟 AIRBNB GLOBAL SEARCH POPUP MODAL -->
     <!-- ======================================================================= -->
     <div id="airbnb-search-modal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-[24000] flex items-start sm:items-center justify-center p-3 sm:p-4 overflow-y-auto">
-        <div class="bg-white w-full max-w-lg rounded-[32px] p-5 shadow-2xl neu-flat border border-gray-200 space-y-4 animate-pop-in text-left my-auto">
-            
-            <div class="flex justify-between items-center pb-2 border-b border-gray-150">
-                <div>
-                    <span class="drawer-title">Search</span>
-                    <p class="text-[9px] text-gray-400 font-bold">Search destination, dates and guests</p>
-                </div>
+        <div class="bg-white w-full max-w-lg rounded-[32px] p-4 shadow-2xl neu-flat border border-gray-200 animate-pop-in text-left my-auto" id="sd-drawer">
+
+            <div class="sd-top">
+                <span class="drawer-title">Search</span>
                 <button type="button" onclick="closeAirbnbSearchModal()" class="drawer-x" aria-label="Close">✕</button>
             </div>
 
-            <!-- STEP 1: DESTINATION -->
-            <div class="neu-flat bg-softMint/50 p-3.5 rounded-2xl border border-gray-200 space-y-2">
-                <div class="flex items-center space-x-2">
-                    <span class="text-sm">📍</span>
-                    <span class="text-[10px] font-black uppercase tracking-wider text-luxuryGreen">Where are you going?</span>
-                </div>
-                <input type="text" id="home-search-dest" placeholder="Search any destination, city or country..." class="w-full text-xs font-extrabold p-3 bg-white rounded-xl border border-gray-200 outline-none text-luxuryGreen placeholder-gray-400">
-                <div id="sd-cities"></div>
+            <!-- destination (pin inside the bar) + the Search button right here so the keyboard never hides it -->
+            <div class="sd-dest">
+                <span class="sd-pin">📍</span>
+                <input type="text" id="home-search-dest" enterkeyhint="search" placeholder="Where are you going?" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();submitAirbnbSearch();}" class="sd-dest-in">
             </div>
+            <div id="sd-cities"></div>
+            <div class="sd-go">
+                <button type="button" onclick="submitAirbnbSearch()" class="sd-go-btn">🔍 Search Stays</button>
+                <button type="button" onclick="resetAllSearchFields()" class="sd-clear">Clear</button>
+            </div>
+            <span id="active-filter-dot" class="hidden"></span>
 
-            <!-- WHEN: the calendar sits right here (no separate popup) -->
-            <div class="sd-box" id="sd-cal">
+            <!-- WHEN -->
+            <div class="sd-box sd-compact" id="sd-cal">
                 <div class="sd-head"><span class="sd-label">When</span><span id="home-dates-display" class="sd-val">Add Dates</span></div>
                 <div class="sd-month">
                     <button type="button" onclick="changeHomeCalendarMonth(-1)" class="sd-arrow" aria-label="Previous month">❮</button>
@@ -685,27 +736,15 @@ html[data-theme=dark] .portal-name{color:#F3F4F6}
                 <div class="sd-foot"><span id="home-cal-summary">Tap check-in then check-out</span><button type="button" onclick="resetHomeDates()">✕ Reset</button></div>
             </div>
 
-            <!-- WHO: guests stepper, also inline -->
-            <div class="sd-box">
-                <div class="sd-head"><span class="sd-label">Total Guests</span><span id="home-guests-display-btn" class="sd-val">2 Guests</span></div>
+            <!-- WHO -->
+            <div class="sd-box sd-guests">
+                <div class="sd-g-l"><span class="sd-label">Guests</span><span id="home-guests-display-btn" class="sd-val">2 Guests</span></div>
                 <div class="sd-stepper">
                     <button type="button" onclick="updateModalGuestsCount(-1)" class="sd-step" aria-label="Fewer guests">−</button>
                     <span id="modal-guests-num">2</span>
                     <button type="button" onclick="updateModalGuestsCount(1)" class="sd-step" aria-label="More guests">+</button>
                 </div>
             </div>
-
-            <!-- Filters ab teen dots ke saath wale filter button mein hain -->
-            <div class="pt-1 flex items-center justify-end border-t border-gray-150">
-                <span id="active-filter-dot" class="hidden"></span>
-                <button type="button" onclick="resetAllSearchFields()" class="text-[11px] font-bold text-gray-400 hover:text-red-500 cursor-pointer">Clear</button>
-            </div>
-
-            <!-- STEP 5: FINAL SEARCH BUTTON -->
-            <button type="button" onclick="submitAirbnbSearch()" class="w-full neu-btn-green text-white text-xs font-black py-3.5 rounded-2xl uppercase tracking-wider cursor-pointer shadow-lg hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center space-x-2">
-                <span>🔍</span>
-                <span>Search Stays</span>
-            </button>
         </div>
     </div>
 
@@ -1452,6 +1491,82 @@ html[data-theme=dark] .portal-name{color:#F3F4F6}
         }
 
         const HEART_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-10-9.3C.3 8 1.8 4 5.6 3.2 8 2.7 10.3 3.9 12 6.4c1.7-2.5 4-3.7 6.4-3.2C22.2 4 23.7 8 22 11.7 19.5 16.4 12 21 12 21z"/></svg>';
+        const AM_SVG = (function(){
+            const P = {
+              wifi:'<path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><path d="M12 20h.01"/>',
+              snow:'<path d="M2 12h20M12 2v20M20 16l-4-4 4-4M4 8l4 4-4 4M16 4l-4 4-4-4M8 20l4-4 4 4"/>',
+              flame:'<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+              pot:'<path d="M4 10h16v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM2 10h20M8 6V4M12 6V3M16 6V4"/>',
+              utensils:'<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/>',
+              plate:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/>',
+              glass:'<path d="M8 2h8l-1 20H9z"/><path d="M7.6 8h8.8"/>',
+              fridge:'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M5 10h14M9 6v1M9 14v3"/>',
+              micro:'<rect x="2" y="5" width="20" height="14" rx="2"/><rect x="5" y="8" width="9" height="8" rx="1"/><path d="M18 9v.01M18 12v.01M18 15v.01"/>',
+              kettle:'<path d="M10 2v2M14 2v2M6 8h12v7a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5V8zM18 10h1a3 3 0 0 1 0 6h-1"/>',
+              wash:'<rect x="3" y="2" width="18" height="20" rx="2"/><circle cx="12" cy="14" r="5"/><path d="M7 6h.01M11 6h.01"/>',
+              tv:'<rect x="2" y="7" width="20" height="15" rx="2"/><path d="m17 2-5 5-5-5"/>',
+              car:'<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>',
+              pool:'<path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>',
+              gym:'<path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>',
+              lift:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="m9 10 3-3 3 3M9 14l3 3 3-3"/>',
+              sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+              plant:'<path d="M12 22V11M12 11C8 11 5 8 5 4c4 0 7 3 7 7zm0 0c4 0 7-3 7-7-4 0-7 3-7 7z"/>',
+              laptop:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/>',
+              drop:'<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>',
+              towel:'<path d="M4 4h16v5H4zM6 9v11M18 9v11M10 9v7M14 9v7"/>',
+              bed:'<path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/>',
+              bottle:'<path d="M10 2h4v3h-4zM8 5h8v3H8zM8 8h8v12a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2z"/>',
+              shirt:'<path d="M20.4 5.5 16 3a4 4 0 0 1-8 0L3.6 5.5 2 10l4 1.5V21h12v-9.5l4-1.5z"/>',
+              wind:'<path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2M9.6 4.6A2 2 0 1 1 11 8H2M12.6 19.4A2 2 0 1 0 14 16H2"/>',
+              cam:'<path d="m16 10 5-3v10l-5-3z"/><rect x="2" y="6" width="14" height="12" rx="2"/>',
+              grill:'<path d="M4 12h16a8 8 0 0 1-16 0zM8 20l1-4M16 20l-1-4M9 8c0-2 2-2 2-4M14 8c0-2 2-2 2-4"/>',
+              check:'<path d="M20 6 9 17l-5-5"/>'
+            };
+            const M = {"Free WiFi":"wifi","Air Conditioning":"snow","Heating":"flame","Kitchen":"pot","Cooking Gas":"flame","Utensils":"utensils","Plates & Bowls":"plate","Glasses":"glass","Cutlery":"utensils","Refrigerator":"fridge","Microwave":"micro","Kettle":"kettle","Washing Machine":"wash","Smart TV":"tv","Parking":"car","Swimming Pool":"pool","Gym":"gym","Elevator":"lift","Balcony":"sun","Garden":"plant","Workspace":"laptop","Hot Water":"drop","Towels":"towel","Bed Linen":"bed","Blankets":"bed","Toiletries":"bottle","Iron":"shirt","Hair Dryer":"wind","Security Cameras":"cam","BBQ Grill":"grill"};
+            return function(name){ return '<svg class="am-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (P[M[name]] || P.check) + '</svg>'; };
+        })();
+        
+        const AM_SHORT = {"Air Conditioning":"AC","Refrigerator":"Fridge","Security Cameras":"CCTV","Washing Machine":"Washer","Swimming Pool":"Pool","Plates & Bowls":"Plates","Cooking Gas":"Gas","Hair Dryer":"Dryer","BBQ Grill":"BBQ","Free WiFi":"WiFi"};
+        function catLabel(p) {
+            const c = String(p.category || p.type || '').trim();
+            const bd = p.bedrooms != null && p.bedrooms !== '' ? Number(p.bedrooms) : null;
+            if (/^apartment$/i.test(c) && bd != null && !isNaN(bd)) return (bd === 0 ? 'Studio' : bd + ' Bedroom') + ' Apartment';
+            return c;
+        }
+        function cardAddress(p) {
+            const parts = [p.address, p.locality, p.city, p.country].map(x => String(x || '').trim()).filter(Boolean);
+            const low = String(p.address || '').toLowerCase(); const out = [];
+            parts.forEach((x, i) => { if (i === 0 || !low.includes(x.toLowerCase())) out.push(x); });
+            return out.join(', ') || String(p.location || p.city || '').trim();
+        }
+        function cardContacts(p) {
+            const c = p.hostContact || {};
+            const tel = String(c.phone || p.hostPhone || '').replace(/[^0-9+]/g, '');
+            const waRaw = String(c.link1 || p.hostWhatsapp || c.phone || p.hostPhone || '').trim();
+            let wa = '';
+            if (/^https?:\/\//i.test(waRaw)) wa = waRaw; else if (/^(wa\.me|t\.me)/i.test(waRaw)) wa = 'https://' + waRaw; else { const dg = waRaw.replace(/[^0-9]/g, ''); if (dg) wa = 'https://wa.me/' + dg; }
+            const addr = cardAddress(p);
+            const map = (p.lat != null && p.lng != null && p.lat !== '' && p.lng !== '') ? 'https://www.google.com/maps?q=' + p.lat + ',' + p.lng : (addr ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(addr) : '');
+            return { tel, wa, map };
+        }
+        const MAP_ICO = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6.5v13.5L9 17.5l6 2.5 6-2.5V4l-6 2.5L9 4zM9 4v13.5M15 6.5V20"/></svg>';
+        const CALL_ICO = '<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg>';
+        const WA_ICO = '<svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11.8 11.8 0 0012 0C5.4 0 .1 5.3.1 11.9c0 2.1.5 4.1 1.6 5.9L0 24l6.4-1.7a11.9 11.9 0 005.6 1.4h.1c6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.3zM12 21.7c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.8 1 1-3.7-.2-.4a9.8 9.8 0 01-1.5-5.2C2.1 6.5 6.5 2.1 12 2.1c2.6 0 5.1 1 6.9 2.9 1.9 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8z"/></svg>';
+        function cardAmenities(p) {
+            const list = (Array.isArray(p.amenities) ? p.amenities : []).slice(0, 10);
+            if (!list.length) return '';
+            return '<div class="cd2-am">' + list.map(n => '<div class="cd2-amc">' + AM_SVG(n).replace('class="am-ic"', 'width="18" height="18"') + '<span>' + escF(AM_SHORT[n] || n) + '</span></div>').join('') + '</div>';
+        }
+        function cardActions(p, id) {
+            const k = cardContacts(p);
+            const btns = [];
+            if (k.map) btns.push('<a href="' + escF(k.map) + '" target="_blank" rel="noopener" class="cd2-b cd2-map" aria-label="Open map" onclick="event.stopPropagation()">' + MAP_ICO + '</a>');
+            const col = [];
+            if (k.wa) col.push('<a href="' + escF(k.wa) + '" target="_blank" rel="noopener" class="cd2-b cd2-wa" aria-label="WhatsApp" onclick="event.stopPropagation()">' + WA_ICO + '</a>');
+            if (k.tel) col.push('<a href="tel:' + escF(k.tel) + '" class="cd2-b cd2-call" aria-label="Call" onclick="event.stopPropagation()">' + CALL_ICO + '</a>');
+            if (col.length) btns.push('<div class="cd2-col">' + col.join('') + '</div>');
+            return btns.length ? '<div class="cd2-act">' + btns.join('') + '</div>' : '';
+        }
         const PIN_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.800 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>';
 
         function buildFeedSlide(prop, favs) {
@@ -1490,18 +1605,21 @@ html[data-theme=dark] .portal-name{color:#F3F4F6}
             ].join('');
             const barInner = offerBarHTML(prop);
             return `
-            <section class="feed-slide" data-id="${id}" onclick="if(!event.target.closest('button'))navigateToDetailsPage('${id}')">
+            <section class="feed-slide" data-id="${id}" onclick="if(!event.target.closest('button,a'))navigateToDetailsPage('${id}')">
                 <div class="cd-img" style="aspect-ratio:${prop.coverRatio === 'l' ? '4/3' : '3/4'}"${hasVideo ? ` onclick="event.stopPropagation();openReel('${id}')"` : ''}>
                     <div id="carousel-track-${id}" class="cd-track" onscroll="handleCardCarouselScroll('${id}', event)">${imgs}</div>
                     <div class="price-stack">${priceStackHTML(prop, '')}</div>
-                    ${(prop.category || prop.type) ? `<div class="cd-type">${escF(prop.category || prop.type)}</div>` : ''}
+                    <button type="button" class="cd-share" onclick="shareProperty(event,'${id}')" aria-label="Copy share link"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/></svg></button>
                     <button type="button" class="cd-fav${isFav ? ' on' : ''}" data-fav="${id}" onclick="togglePropertyFavorite(event,'${id}')" aria-label="Favourite">${HEART_SVG}</button>
                     ${hasVideo ? `<div class="cd-vtag"><i></i>Video</div>` : ''}
                     ${dots}
                 </div>
                 <div class="cd-title"><span>${escF(prop.name)}</span>${prop.rating != null ? `<em>${escF(/^\d/.test(String(prop.rating)) ? '⭐ ' + prop.rating : prop.rating)}</em>` : ''}</div>
                 <div class="cd-offer-bar" style="display:${barInner ? '' : 'none'}">${barInner}</div>
-                <div class="cd-loc"><div class="cd-locname">${PIN_SVG}<span>${escF(prop.location || prop.city || 'Prime Location')}</span></div>${meta ? `<div class="cd-meta">${meta}</div>` : ''}</div>
+                <div class="cd2-loc">${PIN_SVG}<span>${escF(cardAddress(prop) || 'Prime Location')}</span></div>
+                <div class="cd2-line"><span class="cd2-cat">${escF(catLabel(prop))}</span>${meta ? `<div class="cd-meta">${meta}</div>` : ''}</div>
+                ${cardAmenities(prop)}
+                ${cardActions(prop, id)}
             </section>`;
         }
 
@@ -1663,11 +1781,18 @@ function buildSearchPromptSlide() {
             const btn = video && video.nextElementSibling;
             if (btn) btn.classList.add('show');
         }
-        function shareProperty(id, name) {
-            // اصل ڈومین پر: صرف اسی پراپرٹی کا SEO صفحہ شیئر ہو (Worker درست slug پر خود بھیج دیتا ہے)
+        // 🔗 copies the short share link  (likestays.co/s/<id>) — opens straight on the booking page for the guest
+        function lsCopyToast(msg) {
+            let t = document.getElementById('ls-copy-toast');
+            if (!t) { t = document.createElement('div'); t.id = 'ls-copy-toast'; document.body.appendChild(t); }
+            t.innerText = msg; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 1800);
+        }
+        function shareProperty(event, id) {
+            if (event) { event.stopPropagation(); event.preventDefault(); }
             const url = /^(www\.)?likestays\.co$/.test(location.hostname) ? 'https://likestays.co/s/' + encodeURIComponent(id) : location.origin + '/details.html?id=' + encodeURIComponent(id);
-            if (navigator.share) { navigator.share({ title: name, url }).catch(() => {}); }
-            else { window.open('https://wa.me/?text=' + encodeURIComponent(name + ' ' + url), '_blank'); }
+            const ok = () => lsCopyToast('🔗 Link copied');
+            const fallback = () => { const x = document.createElement('textarea'); x.value = url; x.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(x); x.select(); try { document.execCommand('copy'); ok(); } catch (e) { lsCopyToast(url); } x.remove(); };
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(ok).catch(fallback); else fallback();
         }
         function openReviews(id) { window.location.href = 'details.html?id=' + encodeURIComponent(id) + '#reviews-feed-container'; }
 
