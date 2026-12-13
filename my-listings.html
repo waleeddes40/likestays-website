@@ -651,6 +651,12 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
                         <p id="desc-word-count" class="text-[11px] font-semibold" style="color:#3F4D4A">0 words · 300+ words recommended</p>
                     </div>
 
+                    <div class="space-y-1">
+                        <label class="text-[9px] uppercase tracking-wider text-gray-400">Nearby places &amp; popular searches (optional)</label>
+                        <textarea id="new-prop-nearby" rows="4" maxlength="3000" placeholder="e.g. Near Jasmine Mall, 10 minutes from Lahore Motorway, studio apartment in Bahria Town Lahore, family apartments near me..." class="w-full p-3 neu-inset bg-softMint rounded-xl outline-none text-luxuryGreen text-xs font-bold border-none" style="resize:vertical"></textarea>
+                        <p class="text-[10px] font-semibold text-gray-400">Write as many as you like — guests see this only under a small “More” button, Google reads all of it.</p>
+                    </div>
+
                     <div class="space-y-1 relative">
                         <label class="text-[9px] uppercase tracking-wider text-gray-400">Listing Category (51 Types) *</label>
                         <button type="button" onclick="toggleCustomTypeSelector(true)" id="new-prop-cat-btn" class="w-full p-3 neu-inset bg-softMint rounded-xl outline-none text-luxuryGreen text-xs font-bold flex justify-between items-center cursor-pointer">
@@ -678,30 +684,22 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
                     </div>
 
                     <div class="space-y-1">
-                        <label class="text-[9px] uppercase tracking-wider text-gray-400">Full Location *</label>
-                        <input type="text" id="new-prop-address" required placeholder="Street address / building name" class="w-full p-3 neu-inset bg-softMint rounded-xl outline-none text-luxuryGreen text-xs font-bold border-none">
+                        <label class="text-[9px] uppercase tracking-wider text-gray-400">Full Address * (one line)</label>
+                        <input type="text" id="new-prop-address" required autocomplete="off" oninput="__scheduleAddrDetect()" onblur="__detectAddress()" placeholder="e.g. Sector C, Bahria Town, Lahore, Pakistan" class="w-full p-3 neu-inset bg-softMint rounded-xl outline-none text-luxuryGreen text-xs font-bold border-none">
+                        <p id="addr-detect-note" class="text-[10px] font-semibold text-gray-400">Write everything in one line: street/building, area, city, country (and ZIP if you like). Country, city and town are detected automatically.</p>
                     </div>
+                    <input type="hidden" id="new-prop-locality">
+                    <input type="hidden" id="new-prop-city">
+                    <input type="hidden" id="new-prop-country">
+                    <input type="hidden" id="new-prop-zip">
 
-                    <div class="grid grid-cols-2 gap-2.5">
-                        <div class="space-y-1">
-                            <label class="text-[9px] uppercase tracking-wider text-gray-400">Town</label>
-                            <input type="text" id="new-prop-locality" placeholder="e.g. Bahria Town" class="w-full p-3 neu-inset bg-softMint rounded-xl outline-none text-luxuryGreen text-xs font-bold border-none">
+                    <div class="space-y-1">
+                        <label class="text-[9px] uppercase tracking-wider text-gray-400">Or paste your Google Business Profile / Google Maps link</label>
+                        <div class="flex gap-2">
+                            <input type="url" id="new-prop-gmb" autocomplete="off" oninput="__scheduleGmb()" onpaste="setTimeout(__resolveGmb,50)" placeholder="https://maps.app.goo.gl/... or https://g.page/..." class="flex-1 min-w-0 p-3 neu-inset bg-softMint rounded-xl text-xs font-bold outline-none">
+                            <button type="button" onclick="__resolveGmb()" class="px-3 text-[11px] font-black text-white bg-luxuryGreen rounded-xl cursor-pointer">Get</button>
                         </div>
-                        <div class="space-y-1">
-                            <label class="text-[9px] uppercase tracking-wider text-gray-400">City *</label>
-                            <input type="text" id="new-prop-city" required placeholder="e.g. Lahore" class="w-full p-3 neu-inset bg-softMint rounded-xl outline-none text-luxuryGreen text-xs font-bold border-none">
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-2.5">
-                        <div class="space-y-1">
-                            <label class="text-[9px] uppercase tracking-wider text-gray-400">Country</label>
-                            <input type="text" id="new-prop-country" placeholder="e.g. Pakistan" class="w-full p-3 neu-inset bg-softMint rounded-xl outline-none text-luxuryGreen text-xs font-bold border-none">
-                        </div>
-                        <div class="space-y-1">
-                            <label class="text-[9px] uppercase tracking-wider text-gray-400">Zip Code</label>
-                            <input type="text" id="new-prop-zip" placeholder="Postal / ZIP code" class="w-full p-3 neu-inset bg-softMint rounded-xl outline-none text-luxuryGreen text-xs font-bold border-none">
-                        </div>
+                        <p id="gmb-note" class="text-[10px] font-semibold text-gray-400">The pin is set automatically from the link and shown on the details page and the home page.</p>
                     </div>
 
                     <button type="button" onclick="openMapPinPickerModal()" class="w-full py-3 text-[11px] font-black text-red-600 bg-red-50 hover:bg-red-100 rounded-xl border border-red-100 flex items-center justify-center gap-1.5 cursor-pointer">
@@ -2003,13 +2001,21 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
             }
 
             // 2. Location & Map
-            document.getElementById('new-prop-address').value = p.address || '';
+            { // one-line address: make sure town/city/country are part of the line
+              const parts = [p.address, p.locality, p.city, p.country].map(x => String(x || '').trim()).filter(Boolean);
+              const low = (p.address || '').toLowerCase();
+              const line = [];
+              parts.forEach((x, i) => { if (i === 0 || !low.includes(x.toLowerCase())) line.push(x); });
+              document.getElementById('new-prop-address').value = line.join(', ');
+              const _n = document.getElementById('new-prop-nearby'); if (_n) _n.value = p.nearby || '';
+            }
             document.getElementById('new-prop-locality').value = p.locality || '';
             document.getElementById('new-prop-city').value = p.city || '';
             document.getElementById('new-prop-zip').value = p.zip || '';
             { const _d = document.getElementById('new-prop-desc'); if (_d) setTimeout(() => autoGrowDesc(_d), 50); }
             { const _c = document.getElementById('new-prop-country'); if (_c) _c.value = p.country || ''; }
             setTimeout(() => { if (p.lat != null && p.lng != null) window.__pinSig = __locSig(); }, 0);
+            { const _g = document.getElementById('new-prop-gmb'); if (_g) _g.value = p.gmbLink || ''; }
             document.getElementById('new-prop-lat').value = p.lat || 31.5204;
             document.getElementById('new-prop-lng').value = p.lng || 74.3587;
             document.getElementById('map-coords-label').innerText = `Lat: ${p.lat || 31.5204}, Lng: ${p.lng || 74.3587}`;
@@ -2127,6 +2133,42 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
 
                     }
 
+        // ================= 📍 ONE-LINE ADDRESS → country / city / town =================
+        let __addrTimer = null, __addrLast = '';
+        function __scheduleAddrDetect() { clearTimeout(__addrTimer); __addrTimer = setTimeout(__detectAddress, 900); }
+        async function __detectAddress() {
+            clearTimeout(__addrTimer);
+            const el = document.getElementById('new-prop-address');
+            const line = (el && el.value || '').trim();
+            const note = document.getElementById('addr-detect-note');
+            const set = (id, v) => { const x = document.getElementById(id); if (x) x.value = v || ''; };
+            if (!line) { set('new-prop-locality', ''); set('new-prop-city', ''); set('new-prop-country', ''); set('new-prop-zip', ''); return; }
+            if (line === __addrLast) return;
+            __addrLast = line;
+            const parts = line.split(',').map(x => x.trim()).filter(Boolean);
+            // fallback: read the line from the end (… town, city, country)
+            const fb = { country: parts.length > 2 ? parts[parts.length - 1] : (parts.length > 1 ? parts[parts.length - 1] : ''), city: parts.length > 2 ? parts[parts.length - 2] : (parts[0] || ''), town: parts.length > 3 ? parts[parts.length - 3] : '' };
+            let a = null;
+            for (let i = 0; i < Math.min(parts.length, 3) && !a; i++) {
+                const q = parts.slice(i).join(', ');
+                try {
+                    const r = await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&addressdetails=1&accept-language=en&q=' + encodeURIComponent(q)).then(x => x.json());
+                    if (r && r[0] && r[0].address) a = r[0].address;
+                } catch (e) { break; }
+            }
+            if (a) {
+                set('new-prop-country', a.country || fb.country);
+                set('new-prop-city', a.city || a.town || a.village || a.municipality || a.county || a.state_district || a.state || fb.city);
+                set('new-prop-locality', a.suburb || a.neighbourhood || a.quarter || a.city_district || a.residential || a.hamlet || fb.town);
+                set('new-prop-zip', a.postcode || (line.match(/\b\d{4,6}\b/) || [''])[0]);
+            } else {
+                set('new-prop-country', fb.country); set('new-prop-city', fb.city); set('new-prop-locality', fb.town);
+                set('new-prop-zip', (line.match(/\b\d{4,6}\b/) || [''])[0]);
+            }
+            const c = document.getElementById('new-prop-city').value, k = document.getElementById('new-prop-country').value, t = document.getElementById('new-prop-locality').value;
+            if (note) note.innerText = (c || k) ? ('✓ Detected — Country: ' + (k || '—') + ' · City: ' + (c || '—') + ' · Town: ' + (t || '—')) : 'Could not detect the city — add the city and country at the end of the line.';
+        }
+
         // ================= 📍 SMART CITY-TO-MAP =================
         function __locFields() {
             const g = id => (document.getElementById(id)?.value || '').trim();
@@ -2211,6 +2253,33 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
                 if (setPin) updateCoordinates(currentLat, currentLng); // pin starts near the typed place
                 else { const l = document.getElementById('map-coords-label'); if (l) l.innerText = `Lat: ${(+currentLat).toFixed(4)}, Lng: ${(+currentLng).toFixed(4)}`; }
             }, 200);
+        }
+
+
+        // 🔗 Google Business / Maps link → pin
+        let __gmbT=null;
+        function __scheduleGmb(){ clearTimeout(__gmbT); __gmbT=setTimeout(__resolveGmb,900); }
+        function __localCoords(s){
+            try{ s=decodeURIComponent(s);}catch(e){}
+            const m=s.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)||s.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/)||s.match(/[?&](?:q|ll|query|destination|center)=(-?\d+\.\d+)[,+ ](-?\d+\.\d+)/);
+            return m?{lat:parseFloat(m[1]),lng:parseFloat(m[2])}:null;
+        }
+        async function __resolveGmb(){
+            const el=document.getElementById('new-prop-gmb'), note=document.getElementById('gmb-note'); if(!el) return;
+            const v=el.value.trim(); if(!/^https?:\/\//i.test(v)) return;
+            const say=(t,c)=>{ if(note){ note.innerText=t; note.style.color=c||''; } };
+            say('Reading the link…','');
+            let r=__localCoords(v);
+            if(!r){
+                try{ const res=await fetch(`${WORKER_BASE_URL}/api/resolve-map?url=${encodeURIComponent(v)}`); const j=await res.json(); if(j&&j.ok) r={lat:j.lat,lng:j.lng,name:j.name}; else { say((j&&j.error)||'Could not read this link','#dc2626'); return; } }
+                catch(e){ say('Network problem — try again','#dc2626'); return; }
+            }
+            document.getElementById('new-prop-lat').value=(+r.lat).toFixed(6);
+            document.getElementById('new-prop-lng').value=(+r.lng).toFixed(6);
+            window.__pinSig=__locSig();
+            const lbl=document.getElementById('map-coords-label'); if(lbl) lbl.innerText=`Lat: ${(+r.lat).toFixed(4)}, Lng: ${(+r.lng).toFixed(4)}`;
+            if(typeof mapInstance!=='undefined'&&mapInstance){ try{ mapInstance.setView([r.lat,r.lng],16); if(mapMarker) mapMarker.setLatLng([r.lat,r.lng]); }catch(e){} }
+            say('✅ Location set from the link'+(r.name?' — '+r.name:'')+'. It will appear on the details page and home page after you save.','#059669');
         }
 
         function updateCoordinates(lat, lng) {
@@ -2869,6 +2938,7 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
                 } catch(e) {}
             }
 
+            try { __addrLast = ''; await __detectAddress(); } catch (e) {}
             const title = getSafeVal('new-prop-name');
             const city = getSafeVal('new-prop-city');
             const category = getSafeVal('new-prop-cat-val', "Villa");
@@ -2999,6 +3069,7 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
                 location: `${locality ? locality + ', ' : ''}${city}`,
                 address: String(address),
                 locality: String(locality),
+                nearby: String(getSafeVal('new-prop-nearby', '')),
                 zip: String(zip),
                 country: String(country),
                 desc: String(desc),
@@ -3051,6 +3122,7 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
                 cancellationPolicy: cancellationPayload,
                 blockedDates: hostBlockedDateStrings,
                 calendarAvailability: hostBlockedDateStrings,
+                gmbLink: (document.getElementById('new-prop-gmb')?.value || '').trim(),
                 lat: Number(lat),
                 lng: Number(lng),
                 updatedAt: new Date().toISOString()

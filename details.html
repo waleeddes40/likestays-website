@@ -360,15 +360,39 @@ main#details-view #livingbar-card,main#details-view #timings-row>div,main#detail
 .ls-done a{display:block;margin-top:3px;color:var(--acc);font-weight:600;text-decoration:underline}
 .ls-done-tick{width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
 
-/* host floating buttons */
-.ls-fab{position:fixed;right:16px;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;z-index:900;color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.22);text-decoration:none;-webkit-tap-highlight-color:transparent;transition:opacity .2s,transform .12s}
+/* host floating buttons — right side, round, glowing */
+.ls-fab{position:fixed;right:16px;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;z-index:900;color:#fff!important;text-decoration:none;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.28);-webkit-tap-highlight-color:transparent;transition:transform .12s}
+.ls-fab span{display:none}
+.ls-fab svg{width:29px;height:29px}
 .ls-fab:active{transform:scale(.94)}
 .ls-fab.hidden{display:none}
-#ls-fab-call{bottom:88px;background:var(--acc);border:0}
-#ls-fab-wa{bottom:20px;background:#25D366}
-.ls-fab.locked{opacity:.65;filter:saturate(.55)}
-.ls-fab .ls-lock{position:absolute;top:-3px;right:-3px;width:22px;height:22px;border-radius:50%;background:#fff;color:#000;font-style:normal;font-size:11px;display:none;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.3)}
-.ls-fab.locked .ls-lock{display:grid}
+#ls-fab-call{bottom:88px;background:linear-gradient(135deg,#2E6F65,#3C877B);animation:lsPulseC 2s infinite}
+#ls-fab-wa{bottom:20px;background:linear-gradient(135deg,#1EBE57,#25D366);animation:lsPulseW 2s infinite}
+.ls-fab::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);animation:lsShine 2.4s infinite}
+@keyframes lsShine{0%{left:-80%}55%,100%{left:140%}}
+@keyframes lsPulseC{0%{box-shadow:0 8px 20px rgba(0,0,0,.28),0 0 0 0 rgba(46,111,101,.6)}70%,100%{box-shadow:0 8px 20px rgba(0,0,0,.28),0 0 0 18px rgba(46,111,101,0)}}
+@keyframes lsPulseW{0%{box-shadow:0 8px 20px rgba(0,0,0,.28),0 0 0 0 rgba(37,211,102,.6)}70%,100%{box-shadow:0 8px 20px rgba(0,0,0,.28),0 0 0 18px rgba(37,211,102,0)}}
+/* advertisement slots — invisible while empty */
+.ad-slot{display:block;margin:12px 0;text-align:center;overflow:hidden}
+.ad-slot:empty{display:none}
+.ad-slot .ad-lbl{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}
+/* more stays by this host */
+.mh-head{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--bd);border-radius:14px;background:var(--card)}
+.mh-av{flex:none;width:44px;height:44px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:700 19px 'Noto Serif',Georgia,serif}
+.mh-txt{min-width:0;flex:1}
+.mh-txt h3{margin:0!important;font-size:17px!important;line-height:1.25}
+.mh-txt h3::after{display:none!important}
+.mh-txt span{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+.mh-count{flex:none;padding:5px 11px;border-radius:999px;background:var(--card2);border:1px solid var(--bd);font-size:12px;font-weight:700;color:var(--ink)}
+.mh-chip{position:absolute;left:10px;top:10px;z-index:3;padding:4px 10px;border-radius:999px;background:rgba(11,15,14,.72);color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;backdrop-filter:blur(4px)}
+/* business details + More */
+.nap-row{display:flex;gap:10px;align-items:baseline;font-size:14px;line-height:1.5;color:var(--ink)}
+.nap-k{flex:none;width:64px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+.nap-phone{font-weight:700;color:var(--acc)!important;text-decoration:underline}
+.more-btn{margin-top:6px;padding:8px 16px;border-radius:999px;border:1px solid var(--bd);background:var(--card2);color:var(--ink);font-weight:700;font-size:13px;cursor:pointer}
+.more-body{margin-top:8px;font-size:14px;line-height:1.7;color:var(--mut);white-space:pre-line}
+/* booking form removed — contact is by Call / WhatsApp */
+#inline-booking-form{display:none!important}
 main#details-view{padding-bottom:150px}
 #luxury-toast{width:max-content;min-width:250px;background:#fff!important;border:1px solid var(--acc)!important;color:var(--ink)!important;max-width:92vw;white-space:normal;text-align:center;border-radius:12px!important;box-shadow:0 6px 20px rgba(0,0,0,.15)!important}
 #luxury-toast *{color:var(--ink)!important}
@@ -448,6 +472,38 @@ html #lang-modal-list-container{max-height:min(56vh,430px)}
 @keyframes lsPop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
 html[data-theme=light] .neu-logo-card svg,html[data-theme=light] .neu-logo-card span,html[data-theme=light] .font-cinzel-logo,html[data-theme=light] .portal-name{color:#2E6F65!important}
 html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px solid #C5D2CF!important}
+</style>
+<style id="cd2-css">
+.cd2-loc{display:flex;gap:6px;align-items:flex-start;margin:4px 0 0;font-size:13px;line-height:1.4;color:var(--ink,#0B0F0E)}
+.cd2-loc svg{flex:none;margin-top:2px;color:var(--acc,#2E6F65)}
+.cd2-line{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0 0}
+.cd2-cat{font-size:13px;font-weight:700;color:var(--mut,#3F4D4A);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cd2-line .cd-meta{display:flex;gap:12px;margin:0;flex:none;font-size:14px;font-weight:600;color:var(--ink,#0B0F0E)}
+.cd2-line .cd-meta span{display:flex;align-items:center;gap:4px}
+.cd2-line .cd-meta svg{width:16px;height:16px}
+.cd2-am{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:9px}
+.cd2-amc{background:var(--card2,#EEF3F2);border:1px solid var(--bd,#C5D2CF);border-radius:10px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;text-align:center;font-size:10px;font-weight:600;line-height:1.15;color:var(--ink,#0B0F0E)}
+.cd2-amc svg{color:var(--ink,#0B0F0E)}
+.cd2-amc span{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cd2-act{display:flex;justify-content:flex-end;align-items:stretch;gap:12px;margin-top:10px;padding-right:12px}
+.cd2-mapbox{position:relative;flex:1 1 auto;min-width:0;height:112px;border-radius:16px;overflow:hidden;border:1px solid var(--bd,#C5D2CF);background:#EDE6D6;display:block}
+.cd2-col{display:flex;flex-direction:column;justify-content:space-between;gap:0;flex:none}
+.cd2-b{position:relative;overflow:hidden;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff!important;text-decoration:none}
+.cd2-map{background:#0B0F0E}
+.cd2-wa{background:linear-gradient(135deg,#1EBE57,#25D366);animation:cd2PW 2s infinite}
+.cd2-call{background:linear-gradient(135deg,#2DB84F,#34C759);animation:cd2PC 2s infinite}
+.cd2-wa::after,.cd2-call::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:cd2Sh 2.4s infinite}
+@keyframes cd2Sh{0%{left:-80%}55%,100%{left:140%}}
+@keyframes cd2PW{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}70%,100%{box-shadow:0 0 0 18px rgba(37,211,102,0)}}
+@keyframes cd2PC{0%{box-shadow:0 0 0 0 rgba(52,199,89,.6)}70%,100%{box-shadow:0 0 0 18px rgba(52,199,89,0)}}
+/* divider between property cards */
+.feed-slide{border-bottom:1px solid var(--bd,#C5D2CF);padding-bottom:20px;margin-bottom:20px}
+.feed-slide:last-child{border-bottom:0}
+
+#more-host-stays-grid .feed-slide{border-bottom:1px solid var(--bd,#C5D2CF);padding-bottom:20px;margin-bottom:12px}
+#more-host-stays-grid .feed-slide:last-child{border-bottom:0}
+#inline-booking-form,#inline-booking-done{display:none!important}
+.cd2-wa,.cd2-call{color:#fff}
 </style>
 </head>
 <body class="no-scrollbar bg-softMint text-gray-800 pb-28 relative">
@@ -542,6 +598,7 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
             <div class="flex items-center justify-between flex-wrap gap-2 pt-1 border-t border-gray-100">
                 <p id="det-location" class="text-[11px] font-semibold text-gray-500 truncate max-w-[220px] sm:max-w-xl">📍 Location loading...</p>
             </div>
+            <div class="ad-slot" data-ad="below_location"></div>
 
             <!-- 🗺️ چھوٹا سا LOCATION PREVIEW کارڈ — یہ دکھاتا ہے کہ پراپرٹی کس ایریا میں ہے، مکمل نقشے کے لیے tap کریں -->
             <div id="location-preview-card" onclick="redirectToMapPage()" class="relative w-full h-28 rounded-2xl overflow-hidden border border-gray-200 shadow-xs cursor-pointer active:scale-[0.98] transition-transform">
@@ -617,10 +674,22 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
             <p id="det-self-checkin-instructions" class="text-[10px] text-gray-600 font-medium pl-6 leading-relaxed"></p>
         </div>
 
+        <!-- 4b. BUSINESS DETAILS (Name · Address · Phone — same as Google Business Profile) -->
+        <div id="nap-card" class="neu-flat-white bg-white p-4 sm:p-5 rounded-3xl border border-gray-150 space-y-2">
+            <h3 class="text-[10.5px] font-black uppercase tracking-wider text-luxuryGreen">Business details</h3>
+            <div class="nap-row"><span class="nap-k">Name</span><strong id="nap-name" itemprop="name">-</strong></div>
+            <div class="nap-row"><span class="nap-k">Address</span><strong id="nap-addr">-</strong></div>
+            <div class="nap-row"><span class="nap-k">Phone</span><a id="nap-phone" href="#" class="nap-phone">-</a></div>
+        </div>
+
         <!-- 5. ABOUT SPACE -->
         <div id="about-card" class="neu-flat-white bg-white p-4 sm:p-5 rounded-3xl border border-gray-150 space-y-1.5">
             <h3 class="text-[10.5px] font-black uppercase tracking-wider text-luxuryGreen">About this space</h3>
             <p id="det-description" class="text-xs text-gray-600 leading-relaxed font-medium"></p>
+            <div id="more-wrap" class="hidden">
+                <button type="button" id="more-btn" onclick="toggleMoreInfo()" class="more-btn">More ▾</button>
+                <div id="more-body" class="hidden more-body"></div>
+            </div>
         </div>
 
         <!-- 6. MULTI-MONTH AVAILABILITY CALENDAR -->
@@ -686,11 +755,11 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
             
             <div class="border-b border-gray-150 pb-2.5 flex justify-between items-center">
                 <div>
-                    <span class="text-[8.5px] uppercase tracking-widest text-goldWarm font-black block">Instant Reservation</span>
-                    <h2 class="text-base sm:text-lg font-black text-luxuryGreen">Reserve Your Stay</h2>
+                    <span class="text-[8.5px] uppercase tracking-widest text-goldWarm font-black block">Pricing</span>
+                    <h2 class="text-base sm:text-lg font-black text-luxuryGreen">Price &amp; Availability</h2>
                 </div>
                 <span class="text-[8.5px] font-black text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-100">
-                    ⚡ Instant Confirm
+                    Call or WhatsApp to book
                 </span>
             </div>
 
@@ -806,6 +875,8 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
                 </div>
             </div>
 
+            <div class="ad-slot" data-ad="below_price"></div>
+
             <!-- ✉️ INLINE BOOKING FORM (Get In Touch) — no separate checkout page -->
             <div id="inline-booking-form" class="ls-gt">
                 <div class="ls-gt-head">
@@ -919,9 +990,13 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
 
         <!-- 13. MORE STAYS BY THIS HOST -->
         <div id="more-stays-wrap" class="space-y-3 pt-2">
-            <div class="flex items-center justify-between px-1">
-                <h3 class="text-xs font-black uppercase tracking-wider text-luxuryGreen">More Stays by this Host</h3>
-                <span class="text-[9px] text-gray-400 font-bold">Verified Portfolio</span>
+            <div class="mh-head">
+                <div class="mh-av" id="mh-av">H</div>
+                <div class="mh-txt">
+                    <h3 id="mh-title">More stays by this host</h3>
+                    <span id="mh-sub">Verified host · same owner, same service</span>
+                </div>
+                <span id="mh-count" class="mh-count hidden"></span>
             </div>
             <div id="more-host-stays-grid" class="more-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-2"></div>
         </div>
@@ -929,14 +1004,14 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
     </main>
 
 
-    <!-- 📞 HOST FLOATING BUTTONS — locked until the guest sends the booking form -->
-    <a id="ls-fab-call" class="ls-fab locked" href="#" aria-label="Call host" onclick="return hostFabClick('call', event)">
-        <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg>
-        <i class="ls-lock">🔒</i>
+    <!-- 📞 HOST FLOATING BUTTONS — always active, bottom corners -->
+    <a id="ls-fab-call" class="ls-fab" href="#" aria-label="Call host">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg>
+        <span>Call</span>
     </a>
-    <a id="ls-fab-wa" class="ls-fab locked" href="#" target="_blank" rel="noopener" aria-label="WhatsApp host" onclick="return hostFabClick('wa', event)">
-        <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M20.5 3.5A11.8 11.8 0 0012 0C5.4 0 .1 5.3.1 11.9c0 2.1.5 4.1 1.6 5.9L0 24l6.4-1.7a11.9 11.9 0 005.6 1.4h.1c6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.3zM12 21.7c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.8 1 1-3.7-.2-.4a9.8 9.8 0 01-1.5-5.2C2.1 6.5 6.5 2.1 12 2.1c2.6 0 5.1 1 6.9 2.9 1.9 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm5.4-7.3c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.1c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.9 1.2 2.9.8 3.4.7.5-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4z"/></svg>
-        <i class="ls-lock">🔒</i>
+    <a id="ls-fab-wa" class="ls-fab" href="#" target="_blank" rel="noopener" aria-label="WhatsApp host">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20.5 3.5A11.8 11.8 0 0012 0C5.4 0 .1 5.3.1 11.9c0 2.1.5 4.1 1.6 5.9L0 24l6.4-1.7a11.9 11.9 0 005.6 1.4h.1c6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.3zM12 21.7c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.8 1 1-3.7-.2-.4a9.8 9.8 0 01-1.5-5.2C2.1 6.5 6.5 2.1 12 2.1c2.6 0 5.1 1 6.9 2.9 1.9 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm5.4-7.3c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.1c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.9 1.2 2.9.8 3.4.7.5-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4z"/></svg>
+        <span>WhatsApp</span>
     </a>
 
     <!-- ================= ✅ CHECKOUT (merged from booking-confirmation) ================= -->
@@ -1438,9 +1513,14 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
             { const mg = document.getElementById('det-max-guests'); mg.innerText = `👥 Max ${activeProperty.maxGuests} Guests`; mg.classList.toggle('hidden', !activeProperty.maxGuests); }
             { const rt = document.getElementById('det-rating'); const rv = activeProperty.rating; rt.innerText = /^\d/.test(String(rv)) ? `⭐ ${rv}` : (rv || ''); rt.classList.toggle('hidden', !rv); }
 
-            const locText = activeProperty.address
-                ? `📍 ${activeProperty.address}${activeProperty.locality ? ', ' + activeProperty.locality : ''}, ${activeProperty.city || ''}`
-                : `📍 ${activeProperty.location || activeProperty.city || 'Prime Location'}`;
+            const __fullAddr = (function () {
+                const a = activeProperty;
+                const parts = [a.address, a.locality, a.city, a.country].map(x => String(x || '').trim()).filter(Boolean);
+                const low = String(a.address || '').toLowerCase(); const out = [];
+                parts.forEach((x, i) => { if (i === 0 || !low.includes(x.toLowerCase())) out.push(x); });
+                return out.join(', ') || String(a.location || a.city || '').trim();
+            })();
+            const locText = `📍 ${__fullAddr || 'Prime Location'}`;
             document.getElementById('det-location').innerText = locText;
 
             // چھوٹا map preview تھوڑی تاخیر سے شروع کریں تاکہ container کا سائز صحیح طرح مل جائے
@@ -1474,6 +1554,7 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
             }
 
             { const ds = activeProperty.desc || activeProperty.description || ''; document.getElementById('det-description').innerText = ds; document.getElementById('about-card').classList.toggle('hidden', !ds); }
+            try { renderNapAndMore(__fullAddr); } catch (e) { console.warn(e); }
 
             document.getElementById('det-guests-count-num').innerText = guestsBookingCount;
             document.getElementById('det-selected-guests-text').innerText = `${guestsBookingCount} Guests`;
@@ -2282,6 +2363,70 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
             return `<span class="price-chip pc-d">${daily}<small> /day</small></span>` + (hourly ? `<span class="price-chip pc-h">${hourly} /hr</span>` : '');
         }
 
+const AM_SHORT = {"Air Conditioning":"AC","Refrigerator":"Fridge","Security Cameras":"CCTV","Washing Machine":"Washer","Swimming Pool":"Pool","Plates & Bowls":"Plates","Cooking Gas":"Gas","Hair Dryer":"Dryer","BBQ Grill":"BBQ","Free WiFi":"WiFi"};
+        function catLabel(p) {
+            const c = String(p.category || p.type || '').trim();
+            const bd = p.bedrooms != null && p.bedrooms !== '' ? Number(p.bedrooms) : null;
+            if (/^apartment$/i.test(c) && bd != null && !isNaN(bd)) return (bd === 0 ? 'Studio' : bd + ' Bedroom') + ' Apartment';
+            return c;
+        }
+        function cardAddress(p) {
+            const parts = [p.address, p.locality, p.city, p.country].map(x => String(x || '').trim()).filter(Boolean);
+            const low = String(p.address || '').toLowerCase(); const out = [];
+            parts.forEach((x, i) => { if (i === 0 || !low.includes(x.toLowerCase())) out.push(x); });
+            return out.join(', ') || String(p.location || p.city || '').trim();
+        }
+        function cardContacts(p) {
+            const c = p.hostContact || {};
+            const tel = String(c.phone || p.hostPhone || '').replace(/[^0-9+]/g, '');
+            const waRaw = String(c.link1 || p.hostWhatsapp || c.phone || p.hostPhone || '').trim();
+            let wa = '';
+            if (/^https?:\/\//i.test(waRaw)) wa = waRaw; else if (/^(wa\.me|t\.me)/i.test(waRaw)) wa = 'https://' + waRaw; else { const dg = waRaw.replace(/[^0-9]/g, ''); if (dg) wa = 'https://wa.me/' + dg; }
+            const addr = cardAddress(p);
+            const map = (/^https?:\/\//i.test(String(p.gmbLink||'')) ? String(p.gmbLink).trim() : (p.lat != null && p.lng != null && p.lat !== '' && p.lng !== '') ? 'https://www.google.com/maps?q=' + p.lat + ',' + p.lng : (addr ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(addr) : ''));
+            return { tel, wa, map };
+        }
+        const MAP_ICO = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6.5v13.5L9 17.5l6 2.5 6-2.5V4l-6 2.5L9 4zM9 4v13.5M15 6.5V20"/></svg>';
+        const CALL_ICO = '<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg>';
+        const WA_ICO = '<svg aria-hidden="true" width="29" height="29" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11.8 11.8 0 0012 0C5.4 0 .1 5.3.1 11.9c0 2.1.5 4.1 1.6 5.9L0 24l6.4-1.7a11.9 11.9 0 005.6 1.4h.1c6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.3zM12 21.7c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.8 1 1-3.7-.2-.4a9.8 9.8 0 01-1.5-5.2C2.1 6.5 6.5 2.1 12 2.1c2.6 0 5.1 1 6.9 2.9 1.9 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm5.4-7.3c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.1c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.9 1.2 2.9.8 3.4.7.5-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4z"/></svg>';
+        function cardAmenities(p) {
+            const list = (Array.isArray(p.amenities) ? p.amenities : []).slice(0, 10);
+            if (!list.length) return '';
+            return '<div class="cd2-am">' + list.map(n => '<div class="cd2-amc">' + AM_SVG(n).replace('class="am-ic"', 'width="18" height="18"') + '<span>' + escF(AM_SHORT[n] || n) + '</span></div>').join('') + '</div>';
+        }
+        // small map picture (tiles around the saved pin) — same location the host set in my-listings
+        function cardMapPreview(p, href) {
+            const lat = parseFloat(p.lat), lng = parseFloat(p.lng);
+            if (isNaN(lat) || isNaN(lng)) return '';
+            const z = 15, n = Math.pow(2, z);
+            const fx = (lng + 180) / 360 * n;
+            const sl = Math.sin(lat * Math.PI / 180);
+            const fy = (0.5 - Math.log((1 + sl) / (1 - sl)) / (4 * Math.PI)) * n;
+            const px = fx * 256, py = fy * 256;
+            const x0 = Math.floor((px - 170) / 256), x1 = Math.floor((px + 170) / 256);
+            const y0 = Math.floor((py - 70) / 256), y1 = Math.floor((py + 70) / 256);
+            let tiles = '';
+            for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) {
+                if (y < 0 || y >= n) continue;
+                const xx = ((x % n) + n) % n;
+                tiles += '<img alt="" loading="lazy" decoding="async" src="https://api.maptiler.com/maps/streets-v2/' + z + '/' + xx + '/' + y + '.png?key=MOxpRpKBHrWYcJ4BVchk" style="position:absolute;width:256px;height:256px;max-width:none;left:calc(50% + ' + (x * 256 - px).toFixed(1) + 'px);top:calc(50% + ' + (y * 256 - py).toFixed(1) + 'px)">';
+            }
+            const pin = '<svg aria-hidden="true" width="26" height="36" viewBox="0 0 26 36" style="position:absolute;left:50%;top:50%;margin:-35px 0 0 -13px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))"><path d="M13 0C5.8 0 0 5.8 0 13c0 9.5 13 23 13 23s13-13.5 13-23C26 5.8 20.2 0 13 0z" fill="#2A81CB"/><circle cx="13" cy="13" r="5" fill="#fff"/></svg>';
+            const tag = '<span style="position:absolute;right:0;bottom:0;padding:1px 5px;background:rgba(255,255,255,.85);font-size:8px;color:#333">© MapTiler © OpenStreetMap</span>';
+            return '<a href="' + escF(href) + '" target="_blank" rel="noopener" class="cd2-mapbox" aria-label="Open location on map" onclick="event.stopPropagation()">' + tiles + pin + tag + '</a>';
+        }
+        function cardActions(p, id) {
+            const k = cardContacts(p);
+            const parts = [];
+            const mp = k.map ? cardMapPreview(p, k.map) : '';
+            if (mp) parts.push(mp);
+            const col = [];
+            if (k.wa) col.push('<a href="' + escF(k.wa) + '" target="_blank" rel="noopener" class="cd2-b cd2-wa" aria-label="WhatsApp" onclick="event.stopPropagation()">' + WA_ICO + '</a>');
+            if (k.tel) col.push('<a href="tel:' + escF(k.tel) + '" class="cd2-b cd2-call" aria-label="Call" onclick="event.stopPropagation()">' + CALL_ICO + '</a>');
+            if (col.length) parts.push('<div class="cd2-col">' + col.join('') + '</div>');
+            return parts.length ? '<div class="cd2-act">' + parts.join('') + '</div>' : '';
+        }
+                
         function buildMoreStayCard(prop, favs) {
             const fallback = "https://images.unsplash.com/photo-1548574505-5e239809ee19?auto=format&fit=crop&q=70&w=900";
             let photos = (prop.photos && prop.photos.length > 0) ? prop.photos : (prop.image ? [prop.image] : []);
@@ -2312,17 +2457,21 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
             ].join('');
             const barInner = offerBarHTML(prop);
             return `
-            <section class="feed-slide" data-id="${id}" onclick="if(!event.target.closest('button'))goToStay('${id}')">
+            <section class="feed-slide" data-id="${id}" onclick="if(!event.target.closest('button,a'))goToStay('${id}')">
                 <div class="cd-img" style="aspect-ratio:${prop.coverRatio === 'l' ? '4/3' : '3/4'}">
                     <div class="cd-track" onscroll="moreCardScroll('${id}', event)">${imgs}</div>
                     <div class="price-stack">${priceStackHTML(prop)}</div>
                     <button type="button" class="cd-fav${isFav ? ' on' : ''}" data-fav="${id}" onclick="toggleMoreFav(event,'${id}')" aria-label="Favourite">${HEART_SVG}</button>
                     ${hasVideo ? `<div class="cd-vtag"><i></i>Video</div>` : ''}
+                    <div class="mh-chip">🏠 Same host</div>
                     ${dots}
                 </div>
                 <div class="cd-title"><span>${escF(prop.name)}</span>${prop.rating != null ? `<em>${/^\d/.test(String(prop.rating)) ? '★ ' : ''}${escF(prop.rating)}</em>` : ''}</div>
                 <div class="cd-offer-bar" style="display:${barInner ? '' : 'none'}">${barInner}</div>
-                <div class="cd-loc"><div class="cd-locname">${PIN_SVG}<span>${escF(prop.location || prop.city || 'Prime Location')}</span></div>${meta ? `<div class="cd-meta">${meta}</div>` : ''}</div>
+                <div class="cd2-loc">${PIN_SVG}<span>${escF(cardAddress(prop) || prop.location || 'Prime Location')}</span></div>
+                <div class="cd2-line"><span class="cd2-cat">${escF(catLabel(prop))}</span>${meta ? `<div class="cd-meta">${meta}</div>` : ''}</div>
+                ${cardAmenities(prop)}
+                ${cardActions(prop, id)}
             </section>`;
         }
 
@@ -2348,6 +2497,26 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
             if (activeProperty && String(activeProperty.id) === sId) syncFavoriteStatus();
         }
 
+        // ================= 📢 ADVERTISEMENT SLOTS =================
+        // Paste your Google AdSense (or any) ad code between the backticks of the slot you want.
+        // Leave a slot empty (``) and it stays completely invisible.
+        const LS_ADS = {
+            below_location: ``,   // just under the property location
+            below_price:    ``,   // just under the price block
+            between_stays:  ``    // between the host's other stays at the bottom
+        };
+        function fillAdSlots() {
+            document.querySelectorAll('.ad-slot[data-ad]').forEach(el => {
+                const code = (LS_ADS[el.dataset.ad] || '').trim();
+                if (!code || el.dataset.filled) return;
+                el.dataset.filled = '1';
+                el.innerHTML = '<span class="ad-lbl">Advertisement</span>' + code;
+                el.querySelectorAll('script').forEach(o => { const n = document.createElement('script'); [...o.attributes].forEach(a => n.setAttribute(a.name, a.value)); n.text = o.text; o.replaceWith(n); });
+                try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+            });
+        }
+        window.addEventListener('DOMContentLoaded', () => { try { fillAdSlots(); } catch (e) {} });
+
         function renderMoreStaysByHost(allStays) {
             const container = document.getElementById('more-host-stays-grid');
             if (!container) return;
@@ -2355,12 +2524,20 @@ html[data-theme=light] .neu-logo-card{background:#EEF3F2!important;border:1px so
             const __h = location.hostname.toLowerCase().split('.');
             const __portal = (__h.length > 2 && __h[0] !== 'www' && __h[0] !== 'likestays') || new URLSearchParams(location.search).get('hotel');
             moreStaysList = allStays.filter(p => activeProperty && String(p.id) !== String(activeProperty.id) && (!__portal || (activeProperty.hostUid && String(p.hostUid) === String(activeProperty.hostUid))));
+            try {
+                const hn = (getHostInfo().name || '').trim() || 'this host';
+                const t = document.getElementById('mh-title'); if (t) t.innerText = moreStaysList.length ? 'More stays by ' + hn : 'Stays by ' + hn;
+                const av = document.getElementById('mh-av'); if (av) av.innerText = hn.charAt(0).toUpperCase();
+                const c = document.getElementById('mh-count'); if (c) { c.innerText = moreStaysList.length + (moreStaysList.length === 1 ? ' more stay' : ' more stays'); c.classList.toggle('hidden', !moreStaysList.length); }
+            } catch (e) {}
             if (moreStaysList.length === 0) {
                 container.innerHTML = `<p class="text-[8.5px] text-gray-400 col-span-full">No other stays listed by this host.</p>`; return;
             }
             let favs = [];
             try { favs = JSON.parse(localStorage.getItem('likestays_favorites') || '[]'); } catch (e) {}
-            container.innerHTML = moreStaysList.map(p => buildMoreStayCard(p, favs)).join('');
+            { const cards = moreStaysList.map(p => buildMoreStayCard(p, favs)); const at = Math.min(2, cards.length);
+              cards.splice(at, 0, '<div class="ad-slot col-span-full" data-ad="between_stays"></div>');
+              container.innerHTML = cards.join(''); try { fillAdSlots(); } catch (e) {} }
         }
         // offers end by themselves — refresh the offer lines without redrawing the cards
         function refreshMoreOffers() {
@@ -2836,7 +3013,42 @@ function renderCheckoutDetails() {
         // ======================================================================
         //  ✉️ INLINE BOOKING FORM (one page — no separate checkout screen)
         // ======================================================================
-        let hostContactUnlocked = false;
+        // ---- Name / Address / Phone block + collapsed "More" (nearby places & searches) + LodgingBusiness schema ----
+        function renderNapAndMore(fullAddr) {
+            const a = activeProperty || {}, h = getHostInfo();
+            const nm = document.getElementById('nap-name'); if (nm) nm.innerText = a.name || a.title || '-';
+            const ad = document.getElementById('nap-addr'); if (ad) ad.innerText = fullAddr || '-';
+            const ph = document.getElementById('nap-phone');
+            const tel = String(h.phone || '').replace(/[^0-9+]/g, '');
+            if (ph) { ph.innerText = h.phone || '-'; ph.setAttribute('href', tel ? 'tel:' + tel : '#'); }
+            try { const nc0 = document.getElementById('nap-card'); let gl = document.getElementById('nap-gmb'); const gv = String(a.gmbLink || '').trim();
+                if (nc0 && !gl && /^https?:\/\//i.test(gv)) { gl = document.createElement('a'); gl.id = 'nap-gmb'; gl.target = '_blank'; gl.rel = 'noopener'; gl.className = 'inline-block mt-2 text-xs font-black text-emerald-700 underline'; gl.innerText = '📍 View on Google Maps'; nc0.appendChild(gl); }
+                if (gl) { gl.href = gv; gl.style.display = /^https?:\/\//i.test(gv) ? '' : 'none'; } } catch (e) {}
+            const nc = document.getElementById('nap-card'); if (nc) nc.classList.toggle('hidden', !(a.name || fullAddr || h.phone));
+            const nb = String(a.nearby || '').trim();
+            const mw = document.getElementById('more-wrap'), mb = document.getElementById('more-body');
+            if (mb) mb.innerText = nb;
+            if (mw) mw.classList.toggle('hidden', !nb);
+            try {
+                let el = document.getElementById('ld-lodging');
+                if (!el) { el = document.createElement('script'); el.type = 'application/ld+json'; el.id = 'ld-lodging'; document.head.appendChild(el); }
+                el.textContent = JSON.stringify({
+                    '@context': 'https://schema.org', '@type': 'LodgingBusiness',
+                    name: a.name || '', description: String(a.desc || a.description || '').slice(0, 500),
+                    telephone: h.phone || undefined, url: location.href.split('#')[0],
+                    address: { '@type': 'PostalAddress', streetAddress: fullAddr || '', addressLocality: a.city || '', addressCountry: a.country || '' },
+                    hasMap: /^https?:\/\//i.test(String(a.gmbLink||'')) ? String(a.gmbLink).trim() : undefined,
+                    geo: (a.lat != null && a.lng != null) ? { '@type': 'GeoCoordinates', latitude: a.lat, longitude: a.lng } : undefined
+                });
+            } catch (e) {}
+        }
+        function toggleMoreInfo() {
+            const b = document.getElementById('more-body'), t = document.getElementById('more-btn');
+            if (!b) return; const open = b.classList.toggle('hidden') === false;
+            if (t) t.innerText = open ? 'Less ▴' : 'More ▾';
+        }
+
+        let hostContactUnlocked = true;
         let inlineInitDone = false;
         const fmtDay = (d) => d ? d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) : '-';
 
@@ -2881,7 +3093,7 @@ function renderCheckoutDetails() {
             const waUrl = waLinkOf(h.wa);
             if (call) { call.classList.toggle('hidden', !tel); call.dataset.href = tel ? 'tel:' + tel : ''; }
             if (wa) { wa.classList.toggle('hidden', !waUrl); wa.dataset.href = waUrl || ''; }
-            [call, wa].forEach(a => { if (!a) return; a.classList.toggle('locked', !hostContactUnlocked); a.setAttribute('href', hostContactUnlocked ? (a.dataset.href || '#') : '#'); });
+            [call, wa].forEach(a => { if (!a) return; a.setAttribute('href', a.dataset.href || '#'); });
         }
         function unlockHostContact() { hostContactUnlocked = true; updateHostFabs(); }
         function hostFabClick(kind, ev) {

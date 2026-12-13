@@ -606,16 +606,20 @@ html[data-theme=dark] .portal-name{color:#F3F4F6}
 .cd2-amc{background:var(--card2,#EEF3F2);border:1px solid var(--bd,#C5D2CF);border-radius:10px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;text-align:center;font-size:10px;font-weight:600;line-height:1.15;color:var(--ink,#0B0F0E)}
 .cd2-amc svg{color:var(--ink,#0B0F0E)}
 .cd2-amc span{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cd2-act{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-top:10px;padding-right:12px}
-.cd2-col{display:flex;flex-direction:column;gap:10px}
-.cd2-b{position:relative;overflow:hidden;width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff!important;text-decoration:none}
+.cd2-act{display:flex;justify-content:flex-end;align-items:stretch;gap:12px;margin-top:10px;padding-right:12px}
+.cd2-mapbox{position:relative;flex:1 1 auto;min-width:0;height:112px;border-radius:16px;overflow:hidden;border:1px solid var(--bd,#C5D2CF);background:#EDE6D6;display:block}
+.cd2-col{display:flex;flex-direction:column;justify-content:space-between;gap:0;flex:none}
+.cd2-b{position:relative;overflow:hidden;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff!important;text-decoration:none}
 .cd2-map{background:#0B0F0E}
 .cd2-wa{background:linear-gradient(135deg,#1EBE57,#25D366);animation:cd2PW 2s infinite}
 .cd2-call{background:linear-gradient(135deg,#2DB84F,#34C759);animation:cd2PC 2s infinite}
 .cd2-wa::after,.cd2-call::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:cd2Sh 2.4s infinite}
 @keyframes cd2Sh{0%{left:-80%}55%,100%{left:140%}}
-@keyframes cd2PW{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}70%,100%{box-shadow:0 0 0 11px rgba(37,211,102,0)}}
-@keyframes cd2PC{0%{box-shadow:0 0 0 0 rgba(52,199,89,.6)}70%,100%{box-shadow:0 0 0 11px rgba(52,199,89,0)}}
+@keyframes cd2PW{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}70%,100%{box-shadow:0 0 0 18px rgba(37,211,102,0)}}
+@keyframes cd2PC{0%{box-shadow:0 0 0 0 rgba(52,199,89,.6)}70%,100%{box-shadow:0 0 0 18px rgba(52,199,89,0)}}
+/* divider between property cards */
+.feed-slide{border-bottom:1px solid var(--bd,#C5D2CF);padding-bottom:20px;margin-bottom:20px}
+.feed-slide:last-child{border-bottom:0}
 </style>
 </head>
 <body class="no-scrollbar text-gray-800" style="background:#fff">
@@ -1546,28 +1550,50 @@ html[data-theme=dark] .portal-name{color:#F3F4F6}
             let wa = '';
             if (/^https?:\/\//i.test(waRaw)) wa = waRaw; else if (/^(wa\.me|t\.me)/i.test(waRaw)) wa = 'https://' + waRaw; else { const dg = waRaw.replace(/[^0-9]/g, ''); if (dg) wa = 'https://wa.me/' + dg; }
             const addr = cardAddress(p);
-            const map = (p.lat != null && p.lng != null && p.lat !== '' && p.lng !== '') ? 'https://www.google.com/maps?q=' + p.lat + ',' + p.lng : (addr ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(addr) : '');
+            const map = (/^https?:\/\//i.test(String(p.gmbLink||'')) ? String(p.gmbLink).trim() : (p.lat != null && p.lng != null && p.lat !== '' && p.lng !== '') ? 'https://www.google.com/maps?q=' + p.lat + ',' + p.lng : (addr ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(addr) : ''));
             return { tel, wa, map };
         }
         const MAP_ICO = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6.5v13.5L9 17.5l6 2.5 6-2.5V4l-6 2.5L9 4zM9 4v13.5M15 6.5V20"/></svg>';
         const CALL_ICO = '<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg>';
-        const WA_ICO = '<svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11.8 11.8 0 0012 0C5.4 0 .1 5.3.1 11.9c0 2.1.5 4.1 1.6 5.9L0 24l6.4-1.7a11.9 11.9 0 005.6 1.4h.1c6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.3zM12 21.7c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.8 1 1-3.7-.2-.4a9.8 9.8 0 01-1.5-5.2C2.1 6.5 6.5 2.1 12 2.1c2.6 0 5.1 1 6.9 2.9 1.9 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8z"/></svg>';
+        const WA_ICO = '<svg aria-hidden="true" width="29" height="29" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11.8 11.8 0 0012 0C5.4 0 .1 5.3.1 11.9c0 2.1.5 4.1 1.6 5.9L0 24l6.4-1.7a11.9 11.9 0 005.6 1.4h.1c6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.3zM12 21.7c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.8 1 1-3.7-.2-.4a9.8 9.8 0 01-1.5-5.2C2.1 6.5 6.5 2.1 12 2.1c2.6 0 5.1 1 6.9 2.9 1.9 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm5.4-7.3c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.1c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.9 1.2 2.9.8 3.4.7.5-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4z"/></svg>';
         function cardAmenities(p) {
             const list = (Array.isArray(p.amenities) ? p.amenities : []).slice(0, 10);
             if (!list.length) return '';
             return '<div class="cd2-am">' + list.map(n => '<div class="cd2-amc">' + AM_SVG(n).replace('class="am-ic"', 'width="18" height="18"') + '<span>' + escF(AM_SHORT[n] || n) + '</span></div>').join('') + '</div>';
         }
+        // small map picture (tiles around the saved pin) — same location the host set in my-listings
+        function cardMapPreview(p, href) {
+            const lat = parseFloat(p.lat), lng = parseFloat(p.lng);
+            if (isNaN(lat) || isNaN(lng)) return '';
+            const z = 15, n = Math.pow(2, z);
+            const fx = (lng + 180) / 360 * n;
+            const sl = Math.sin(lat * Math.PI / 180);
+            const fy = (0.5 - Math.log((1 + sl) / (1 - sl)) / (4 * Math.PI)) * n;
+            const px = fx * 256, py = fy * 256;
+            const x0 = Math.floor((px - 170) / 256), x1 = Math.floor((px + 170) / 256);
+            const y0 = Math.floor((py - 70) / 256), y1 = Math.floor((py + 70) / 256);
+            let tiles = '';
+            for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) {
+                if (y < 0 || y >= n) continue;
+                const xx = ((x % n) + n) % n;
+                tiles += '<img alt="" loading="lazy" decoding="async" src="https://api.maptiler.com/maps/streets-v2/' + z + '/' + xx + '/' + y + '.png?key=MOxpRpKBHrWYcJ4BVchk" style="position:absolute;width:256px;height:256px;max-width:none;left:calc(50% + ' + (x * 256 - px).toFixed(1) + 'px);top:calc(50% + ' + (y * 256 - py).toFixed(1) + 'px)">';
+            }
+            const pin = '<svg aria-hidden="true" width="26" height="36" viewBox="0 0 26 36" style="position:absolute;left:50%;top:50%;margin:-35px 0 0 -13px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))"><path d="M13 0C5.8 0 0 5.8 0 13c0 9.5 13 23 13 23s13-13.5 13-23C26 5.8 20.2 0 13 0z" fill="#2A81CB"/><circle cx="13" cy="13" r="5" fill="#fff"/></svg>';
+            const tag = '<span style="position:absolute;right:0;bottom:0;padding:1px 5px;background:rgba(255,255,255,.85);font-size:8px;color:#333">© MapTiler © OpenStreetMap</span>';
+            return '<a href="' + escF(href) + '" target="_blank" rel="noopener" class="cd2-mapbox" aria-label="Open location on map" onclick="event.stopPropagation()">' + tiles + pin + tag + '</a>';
+        }
         function cardActions(p, id) {
             const k = cardContacts(p);
-            const btns = [];
-            if (k.map) btns.push('<a href="' + escF(k.map) + '" target="_blank" rel="noopener" class="cd2-b cd2-map" aria-label="Open map" onclick="event.stopPropagation()">' + MAP_ICO + '</a>');
+            const parts = [];
+            const mp = k.map ? cardMapPreview(p, k.map) : '';
+            if (mp) parts.push(mp);
             const col = [];
             if (k.wa) col.push('<a href="' + escF(k.wa) + '" target="_blank" rel="noopener" class="cd2-b cd2-wa" aria-label="WhatsApp" onclick="event.stopPropagation()">' + WA_ICO + '</a>');
             if (k.tel) col.push('<a href="tel:' + escF(k.tel) + '" class="cd2-b cd2-call" aria-label="Call" onclick="event.stopPropagation()">' + CALL_ICO + '</a>');
-            if (col.length) btns.push('<div class="cd2-col">' + col.join('') + '</div>');
-            return btns.length ? '<div class="cd2-act">' + btns.join('') + '</div>' : '';
+            if (col.length) parts.push('<div class="cd2-col">' + col.join('') + '</div>');
+            return parts.length ? '<div class="cd2-act">' + parts.join('') + '</div>' : '';
         }
-        const PIN_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.800 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>';
+                const PIN_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.800 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>';
 
         function buildFeedSlide(prop, favs) {
             const fallback = "https://images.unsplash.com/photo-1548574505-5e239809ee19?auto=format&fit=crop&q=70&w=900";
